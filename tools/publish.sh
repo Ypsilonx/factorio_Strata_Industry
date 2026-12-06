@@ -16,7 +16,7 @@ MOD="research-towns"
 #: Údaje na portálu (hodnoty podle Mod details API).
 CATEGORY="content"
 LICENSE="default_mit"
-TAGS=(environment manufacturing power circuit-network)
+TAGS=(environment manufacturing power fluids circuit-network)
 SOURCE_URL="https://github.com/Ypsilonx/factorio_Strata_Industry"
 
 MODE="version"

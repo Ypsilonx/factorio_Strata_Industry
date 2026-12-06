@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.1
+Date: 2026-12-06
+  Changes:
+    - Wood is now a starter material: only the town milestones need it. The upkeep and house upgrades no longer use wood, so towns do not need a renewable wood supply (there is none without Space Age). Existing saves switch over automatically.
+  Features:
+    - Town names support rich text (e.g. [item=advanced-circuit]) in the label above the town hall, in the map view and in the map tag; the rename field has an icon selector button.
+  Bugfixes:
+    - Renaming a town now also updates its map tag.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.0
 Date: 2026-10-23
   Major Features:

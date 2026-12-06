@@ -35,7 +35,9 @@ Enjoying the mod? You can support its development:
   with surplus deliveries. Untick **Upgrade houses** in the town hall panel to keep every delivery for the
   upkeep and the milestone when production runs short.
 - **Upkeep** – while researching, a town keeps using a small share of the materials of its completed milestones
-  (whole items per minute, a 5 minute stock). Without it the town hall stops.
+  (whole items per minute, a 5 minute stock). Without it the town hall stops. Wood is a starter material: only
+  the first town milestones need it, neither the upkeep nor house upgrades do.
+- **Town names** – rename a town in its town hall panel; rich text works, e.g. `[item=advanced-circuit] Circuitville`.
 - **Depots** – goods (2×2 warehouse), fluid and power depots supply the nearest town; the **town substation**
   is a real substation: build it within 4 tiles of a town building and connect it to your grid with a wire – the
   town takes power only through it. The town hall panel shows the town's power use (X / Y MW), the town hall
