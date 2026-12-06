@@ -71,6 +71,25 @@ return {
     end } },
   },
   {
+    name = "přejmenování přepíše značku města na mapě (i s rich textem)",
+    setup = function(ctx)
+      own_force(ctx, "rename")
+      wild(ctx)
+      -- Značka na mapě jde přidat jen do zmapované oblasti; mapování doběhne až v dalších ticích.
+      ctx.force.chart(ctx.surface, { { ctx.origin.x - 16, ctx.origin.y - 16 }, { ctx.origin.x + 16, ctx.origin.y + 16 } })
+    end,
+    steps = {
+      { ticks = 60, run = function(ctx)
+        remote.call(R, "discover", ctx.town, ctx.force.name)
+        remote.call(R, "rename", ctx.town, "[item=advanced-circuit] Testov")
+        local p = H.hall(ctx.town).position
+        local tags = ctx.force.find_chart_tags(ctx.surface, { { p.x - 1, p.y - 1 }, { p.x + 1, p.y + 1 } })
+        H.check(#tags == 1, "značek u radnice: " .. #tags)
+        H.check(tags[1].text == "[item=advanced-circuit] Testov", "text značky: " .. tostring(tags[1].text))
+      end },
+    },
+  },
+  {
     name = "dodaný dar převezme město pro sílu překladiště a dům se pak připojí",
     setup = function(ctx)
       local force = own_force(ctx, "takeover")

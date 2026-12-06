@@ -45,9 +45,9 @@ local function draw_labels(town)
   local above = { x = hall.position.x, y = hall.position.y - levels.HALL_SIZE / 2 - 1 }
   town.labels = {
     rendering.draw_text({ text = text, surface = hall.surface, target = above, color = LABEL_COLOR,
-      scale = 2, alignment = "center" }),
+      scale = 2, alignment = "center", use_rich_text = true }),
     rendering.draw_text({ text = text, surface = hall.surface, target = hall.position, color = LABEL_COLOR,
-      scale = 1.5, alignment = "center", render_mode = "chart" }),
+      scale = 1.5, alignment = "center", render_mode = "chart", use_rich_text = true }),
   }
 end
 
@@ -214,10 +214,23 @@ function M.remove_wild(key)
   end
 end
 
---- Přejmenuje město.
+--- Přepíše text značky města na mapě (vytvořila ji síla, která město objevila). Značku hledá kolem radnice –
+--- odkaz na ni se neukládá, takže to funguje i ve starších savech.
+local function update_chart_tag(town)
+  local force = town.force and game.forces[town.force]
+  local hall = town.hall
+  if not (force and hall.valid) then return end
+  local p = hall.position
+  for _, tag in pairs(force.find_chart_tags(hall.surface, { { p.x - 1, p.y - 1 }, { p.x + 1, p.y + 1 } })) do
+    if tag.icon and tag.icon.name == "rt-house" then tag.text = town.name end
+  end
+end
+
+--- Přejmenuje město (jméno smí obsahovat rich text, např. [item=advanced-circuit]).
 function M.rename(town, name)
   town.name = name
   draw_labels(town)
+  update_chart_tag(town)
 end
 
 --- Lze město povýšit? (není na max. úrovni, milník splněný, dost aktivních domů)

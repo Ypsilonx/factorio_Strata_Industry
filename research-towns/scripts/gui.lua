@@ -71,7 +71,7 @@ function M.ensure(player)
     anchor = { gui = defines.relative_gui_type.lab_gui, position = defines.relative_gui_position.right,
       names = town_entity_names() },
   })
-  frame.add({ type = "textfield", name = n.name, tooltip = { "rt.gui-rename" } })
+  frame.add({ type = "textfield", name = n.name, tooltip = { "rt.gui-rename" }, icon_selector = true })
   frame.add({ type = "label", name = n.level })
   frame.add({ type = "label", name = n.specialization })
   frame.add({ type = "label", name = n.houses })
