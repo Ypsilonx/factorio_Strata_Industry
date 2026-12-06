@@ -26,4 +26,11 @@ return {
     A.eq(houses.requirements({ upgrade[1] }), nil, "jen věda → nic")
     A.eq(houses.requirements(nil), nil, "bez milníku")
   end },
+  { "startovní surovina (starter) se na vylepšení domu nechce", function()
+    local list = houses.requirements({ { type = "item", name = "wood", amount = 200, starter = true },
+      { type = "item", name = "iron-plate", amount = 400 } })
+    A.eq(#list, 1, "jen železo")
+    A.eq(list[1].name, "iron-plate", "dřevo vynechané")
+    A.eq(houses.requirements({ { type = "item", name = "wood", amount = 200, starter = true } }), nil, "jen starter → nic")
+  end },
 }

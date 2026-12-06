@@ -219,7 +219,7 @@ function M.resolve(requirements, availability, level, exists)
       end
     end
     if chosen then
-      out[#out + 1] = { type = req.type, name = chosen, amount = req.amount }
+      out[#out + 1] = { type = req.type, name = chosen, amount = req.amount, starter = req.starter }
     else
       dropped[#dropped + 1] = table.concat(req.candidates, "|")
     end

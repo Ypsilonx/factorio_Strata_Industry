@@ -71,10 +71,11 @@ M.SPEC_MAX = 0.25
 M.REPAIR_SHARE = 0.5
 
 --- Pásma kandidátů surovin milníků od nejranějšího; tier_index je roztáhne na libovolný počet úrovní.
---- Nad poslední vědou se používá poslední pásmo.
+--- Nad poslední vědou se používá poslední pásmo. Příznak `starter` = surovina jen pro milník radnice: nejde do
+--- průběžné spotřeby ani do vylepšení domů (dřevo se ve vanille nedá vyrábět, jen kácet).
 M.TIERS = {
   {
-    { type = "item", candidates = { "wood" }, amount = 200 },
+    { type = "item", candidates = { "wood" }, amount = 200, starter = true },
     { type = "item", candidates = { "iron-plate" }, amount = 400 },
     { type = "item", candidates = { "copper-plate" }, amount = 200 },
     { type = "item", candidates = { "stone-brick", "stone" }, amount = 200 },

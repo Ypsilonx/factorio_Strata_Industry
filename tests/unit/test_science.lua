@@ -115,4 +115,13 @@ return {
     local out = science.resolve(reqs, avail, 1, science.exists_in(r))
     A.eq(out[2].name, "wood", "druhý požadavek vzal dalšího kandidáta")
   end },
+  { "příznak starter se přenese do vyřešeného požadavku", function()
+    local r = raw()
+    local avail = science.availability(r, science.tech_levels(r, science.bands(r)))
+    local reqs = { { type = "item", candidates = { "wood" }, amount = 5, starter = true },
+      { type = "item", candidates = { "gear" }, amount = 5 } }
+    local out = science.resolve(reqs, avail, 1, science.exists_in(r))
+    A.truthy(out[1].starter, "dřevo je starter")
+    A.truthy(not out[2].starter, "ozubené kolo ne")
+  end },
 }

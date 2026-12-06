@@ -1,5 +1,5 @@
 --- Čistá logika průběžné spotřeby: radnice spotřebovává suroviny všech splněných milníků (bez vědeckých
---- balíčků). Zásoba = { ["item/wood"] = 12.5, … } ve stejném tvaru jako postup milníku.
+--- balíčků a startovních surovin `starter`). Zásoba = { ["item/wood"] = 12.5, … } ve stejném tvaru jako postup milníku.
 local levels = require("shared.levels")
 local milestones = require("scripts.milestones")
 
@@ -18,7 +18,7 @@ function M.per_minute(completed, multiplier, active_houses)
   local sums, keys = {}, {}
   for _, list in ipairs(completed) do
     for _, req in ipairs(list) do
-      if not req.science then
+      if not (req.science or req.starter) then
         local key = milestones.key(req.type, req.name)
         if not sums[key] then
           sums[key] = { type = req.type, name = req.name, amount = 0 }

@@ -31,9 +31,10 @@ Laboratoře ve hře nejsou. Zkoumá se v **radnicích** měst. Stručný návod 
 5. Až je milník splněný a máš dost domů, klikni v panelu radnice na **Povýšit město**. Progress bar v panelu
    ukazuje, kolik zbývá (suroviny, věda i počet domů).
 6. **Spotřeba:** suroviny splněných milníků město průběžně spotřebovává, když zkoumá. Když dojdou, radnice stojí.
-   Spotřeba je v celých kusech za minutu; radnice si drží zásobu na 5 minut provozu.
+   Spotřeba je v celých kusech za minutu; radnice si drží zásobu na 5 minut provozu. Dřevo je startovní
+   surovina: chtějí ho jen první milníky radnice, ne spotřeba ani vylepšení domů (ve vanille se nedá vyrábět).
 7. **Vylepšení domů** je dobrovolné: dodávky navíc vylepšují domy postupně jeden po druhém (stejné suroviny jako
-   milník radnice, bez vědy) až do úrovně 5. Dům dává bonus (úroveň + 1) %, všechny domy dohromady nejvýš +120 %.
+   milník radnice, bez vědy a bez dřeva) až do úrovně 5. Dům dává bonus (úroveň + 1) %, všechny domy dohromady nejvýš +120 %.
    Úroveň domu uvidíš jako číslo nad domem v Alt režimu. Zaškrtávátkem **Vylepšovat domy** v okně radnice
    vylepšování vypneš: překladiště pak na domy nic neberou a vše zůstane pro spotřebu a milník (když klesne
    výroba a stačí udržet výzkum). Domy si nechají úroveň i bonus, rozpracované vylepšení se zachová.

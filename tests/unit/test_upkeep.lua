@@ -40,4 +40,10 @@ return {
     A.truthy(not upkeep.covered(need, stock), "10 < 30")
     A.truthy(upkeep.covered({}, {}), "bez spotřeby je pokryto")
   end },
+  { "startovní surovina (starter) se průběžně nespotřebovává", function()
+    local list = upkeep.per_minute({ { { type = "item", name = "wood", amount = 200, starter = true },
+      { type = "item", name = "iron-plate", amount = 400 } } }, 1, 0)
+    A.eq(#list, 1, "jen železo")
+    A.eq(list[1].name, "iron-plate", "dřevo vynechané")
+  end },
 }
