@@ -5,18 +5,25 @@ local science = require("prototypes.science")
 local labs = require("prototypes.labs")
 local hall = require("prototypes.hall")
 local specializations = require("prototypes.specializations")
+local worldgen = require("shared.worldgen")
 
-local removed, expanded = labs.remove(data.raw, "rt-house")
+-- Hra začíná mimo Nauvis (Lignumis): hráč musí zkoumat dřív, než se k městům dostane → laboratoře zůstanou,
+-- jen se nesmí stavět na Nauvisu (omezení se přidá na konci, až po vzniku radnic z kopie vanilla laboratoře).
+local keep_labs = data.raw.planet and data.raw.planet[worldgen.PLANET] ~= nil
+  and labs.starts_elsewhere(data.raw, worldgen.PLANET)
 local lab_names = {}
-for name in pairs(removed) do lab_names[#lab_names + 1] = name end
-table.sort(lab_names)
-log("research-towns: odstraněné laboratoře: " .. table.concat(lab_names, ", "))
-log("research-towns: laboratoř rozložená na suroviny v receptech: " .. table.concat(expanded, ", "))
--- Recyklace (od 2.1 vestavěný mod recycler) vznikla v data-updates ze starých surovin – vracela by laboratoř
--- a labs.remove ji proto vypnul. Přegenerovat ze surovin po rozkladu.
-if mods["recycler"] then
-  local recycling = require("__recycler__.recycling")
-  for _, name in ipairs(expanded) do recycling.generate_recycling_recipe(data.raw.recipe[name]) end
+if not keep_labs then
+  local removed, expanded = labs.remove(data.raw, "rt-house")
+  for name in pairs(removed) do lab_names[#lab_names + 1] = name end
+  table.sort(lab_names)
+  log("research-towns: odstraněné laboratoře: " .. table.concat(lab_names, ", "))
+  log("research-towns: laboratoř rozložená na suroviny v receptech: " .. table.concat(expanded, ", "))
+  -- Recyklace (od 2.1 vestavěný mod recycler) vznikla v data-updates ze starých surovin – vracela by laboratoř
+  -- a labs.remove ji proto vypnul. Přegenerovat ze surovin po rozkladu.
+  if mods["recycler"] then
+    local recycling = require("__recycler__.recycling")
+    for _, name in ipairs(expanded) do recycling.generate_recycling_recipe(data.raw.recipe[name]) end
+  end
 end
 
 local bands, count = science.bands(data.raw)
@@ -56,6 +63,19 @@ mod_data.specializations = specializations.collect(data.raw, function(key) retur
   levels.SPEC_COUNT)
 for _, entry in ipairs(mod_data.specializations) do
   log("research-towns: specializace " .. entry.type .. "/" .. entry.name .. ": " .. table.concat(entry.recipes, ", "))
+end
+
+-- Až po radnicích (hall.create kopíruje vanilla laboratoř) – ty podmínku dostat nesmí.
+if keep_labs then
+  data:extend({ { type = "surface-property", name = worldgen.NO_LABS_PROPERTY, default_value = 0 } })
+  local planet = data.raw.planet[worldgen.PLANET]
+  planet.surface_properties = planet.surface_properties or {}
+  planet.surface_properties[worldgen.NO_LABS_PROPERTY] = 1
+  local restricted = labs.forbid_on(data.raw, worldgen.NO_LABS_PROPERTY, "rt-")
+  log("research-towns: hra začíná mimo " .. worldgen.PLANET .. ", laboratoře zůstávají, na " .. worldgen.PLANET
+    .. " je nejde postavit: " .. table.concat(restricted, ", "))
+  -- restricted_labs čtou jen testy.
+  mod_data.restricted_labs = restricted
 end
 
 data:extend({ { type = "mod-data", name = "rt-levels", data = mod_data } })

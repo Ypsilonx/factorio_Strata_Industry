@@ -135,4 +135,38 @@ function M.remove(raw, replacement_item)
   return items, expanded
 end
 
+--- Začíná hra jinde než na planetě planet? Pozná se podle použitelného výzkumu, který planetu teprve odemyká
+--- (Lignumis: hráč začíná na své planetě, Nauvis odemkne až výzkum). Vanilla ani Space Age takový výzkum nemají.
+--- @param planet string jméno planety (vesmírného místa)
+--- @return boolean
+function M.starts_elsewhere(raw, planet)
+  for _, tech in pairs(raw.technology) do
+    if not tech.hidden and tech.enabled ~= false then
+      for _, effect in ipairs(tech.effects or {}) do
+        if effect.type == "unlock-space-location" and effect.space_location == planet then return true end
+      end
+    end
+  end
+  return false
+end
+
+--- Zakáže stavbu laboratoří na povrchu s vlastností property > 0 (přidá podmínku k surface_conditions).
+--- Vlastní laboratoře modu (radnice, ruiny – prefix own_prefix) zůstanou bez podmínky.
+--- @param property string jméno surface-property
+--- @param own_prefix string prefix jmen vlastních prototypů
+--- @return string[] jména omezených laboratoří (seřazená)
+function M.forbid_on(raw, property, own_prefix)
+  local names = {}
+  for name, lab in pairs(raw.lab or {}) do
+    if name:sub(1, #own_prefix) ~= own_prefix then
+      local conditions = lab.surface_conditions or {}
+      conditions[#conditions + 1] = { property = property, max = 0 }
+      lab.surface_conditions = conditions
+      names[#names + 1] = name
+    end
+  end
+  table.sort(names)
+  return names
+end
+
 return M

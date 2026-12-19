@@ -5,6 +5,8 @@
 > výzkumníků. Jejich pokrok je tvým pokrokem a tvůj jejich.*
 
 Laboratoře ve hře nejsou. Zkoumá se v **radnicích** měst. Stručný návod je i ve hře v okně **Tipy a triky**.
+Výjimka: když hra začíná na jiné planetě (např. mod Lignumis), laboratoře zůstanou, ať jde zkoumat, než se dostaneš
+na Nauvis. Na Nauvisu je ale postavit nejde – tam zkoumají města.
 
 ## Města a partnerství
 

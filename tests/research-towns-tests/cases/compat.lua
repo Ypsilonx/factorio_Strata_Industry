@@ -49,6 +49,7 @@ return {
     end
   end } } },
   { name = "žádný výzkum neodemyká laboratoř", steps = { { ticks = 1, run = function()
+    if H.levels_data().restricted_labs then return end -- start mimo Nauvis: laboratoře zůstávají
     for name, tech in pairs(prototypes.technology) do
       for _, effect in pairs(tech.effects) do
         if effect.type == "unlock-recipe" then
@@ -61,6 +62,23 @@ return {
       end
     end
   end } } },
+  { name = "start mimo Nauvis: cizí laboratoře nejdou postavit na Nauvisu, radnice bez omezení", steps = { { ticks = 1, run = function()
+    -- Chrání: Lignumis v 0.2.1 – zrušené laboratoře a hráč na startovní planetě bez možnosti zkoumat.
+    local restricted = H.levels_data().restricted_labs
+    if not restricted then return end
+    H.check(#restricted > 0, "žádná omezená laboratoř")
+    H.check(game.surfaces[worldgen.PLANET].get_property(worldgen.NO_LABS_PROPERTY) > 0, "Nauvis nemá vlastnost")
+    for _, name in ipairs(restricted) do
+      local found = false
+      for _, condition in pairs(prototypes.entity[name].surface_conditions or {}) do
+        found = found or (condition.property == worldgen.NO_LABS_PROPERTY and condition.max == 0)
+      end
+      H.check(found, "laboratoř " .. name .. " nemá podmínku")
+    end
+    for _, condition in pairs(prototypes.entity[levels.hall_name(1)].surface_conditions or {}) do
+      H.check(condition.property ~= worldgen.NO_LABS_PROPERTY, "radnice má podmínku")
+    end
+  end } } },
   { name = "zrušené jsou jen předměty, ze kterých se staví laboratoř", steps = { { ticks = 1, run = function()
     -- Chrání: Krastorio 2 v 0.2.1 – vrak lodi (laboratoř) dával železo, mod skryl recepty železa a obvodů.
     for _, name in ipairs(H.levels_data().removed_labs) do
@@ -70,6 +88,7 @@ return {
     end
   end } } },
   { name = "žádný neskrytý recept nemá laboratoř jako surovinu", steps = { { ticks = 1, run = function()
+    if H.levels_data().restricted_labs then return end -- start mimo Nauvis: laboratoře zůstávají
     for name, recipe in pairs(prototypes.recipe) do
       if not recipe.hidden then
         for _, ingredient in pairs(recipe.ingredients) do

@@ -85,4 +85,26 @@ return {
     A.eq(r.technology.built.research_trigger.item, "rt-house", "build-entity")
     A.eq(r.technology.other.research_trigger.item, "copper-cable", "cizí spouštěč beze změny")
   end },
+  { "start mimo Nauvis: pozná se podle výzkumu, který Nauvis odemyká", function()
+    local r = raw()
+    A.truthy(not labs.starts_elsewhere(r, "nauvis"), "vanilla: Nauvis je od začátku")
+    r.technology.vulcanus = { name = "vulcanus", effects = { { type = "unlock-space-location", space_location = "vulcanus" } } }
+    A.truthy(not labs.starts_elsewhere(r, "nauvis"), "Space Age: odemyká jen jiné planety")
+    r.technology.hidden_nauvis = { name = "hidden_nauvis", hidden = true,
+      effects = { { type = "unlock-space-location", space_location = "nauvis" } } }
+    A.truthy(not labs.starts_elsewhere(r, "nauvis"), "skrytý výzkum se nepočítá")
+    r.technology.nauvis = { name = "nauvis", effects = { { type = "unlock-space-location", space_location = "nauvis" } } }
+    A.truthy(labs.starts_elsewhere(r, "nauvis"), "Lignumis: Nauvis odemyká výzkum")
+  end },
+  { "zákaz laboratoří na planetě měst: cizí laboratoře ano, vlastní ne, stávající podmínky zůstanou", function()
+    local r = raw()
+    r.lab["rt-town-hall-1"] = { name = "rt-town-hall-1" }
+    r.lab["lab-2"].surface_conditions = { { property = "pressure", min = 100 } }
+    local names = labs.forbid_on(r, "rt-town-research", "rt-")
+    A.eq(table.concat(names, ","), "lab,lab-2", "omezené laboratoře")
+    A.eq(r.lab.lab.surface_conditions[1].property, "rt-town-research", "podmínka")
+    A.eq(r.lab.lab.surface_conditions[1].max, 0, "max 0")
+    A.eq(#r.lab["lab-2"].surface_conditions, 2, "původní podmínka zůstala")
+    A.eq(r.lab["rt-town-hall-1"].surface_conditions, nil, "radnice bez podmínky")
+  end },
 }

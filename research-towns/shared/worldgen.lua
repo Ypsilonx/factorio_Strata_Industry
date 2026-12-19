@@ -5,6 +5,11 @@ local M = {}
 --- Ovládání generátoru mapy (posuvník „Města“) a značka místa města, kterou skript nahradí radnicí.
 M.CONTROL = "rt-towns"
 M.SITE = "rt-town-site"
+--- Planeta měst.
+M.PLANET = "nauvis"
+--- Vlastnost povrchu (surface-property), kterou má jen planeta měst; když hra začíná jinde, laboratoře se neruší,
+--- ale na povrchu s touto vlastností > 0 je nejde postavit.
+M.NO_LABS_PROPERTY = "rt-town-research"
 --- Barva radnice a značky na mapě i v náhledu mapy.
 M.MAP_COLOR = { r = 1, g = 0.75, b = 0.2 }
 --- Velikost buňky mřížky (dlaždice) při četnosti 1 a strop při nízké četnosti: i nejnižší četnost dá

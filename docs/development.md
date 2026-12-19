@@ -88,6 +88,11 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   Bob's (toolbelt-2/3/4 používají modrou, adv. logistickou a utility vědu v hloubce 9–11, recepty se odemykají
   v hloubce 17–20) → červená, zelená, vojenská, modrá, production, adv. logistická, utility; Lignumis
   (`active-noise-cancelling` používá vesmírnou vědu před jejím odemčením) → utility před vesmírnou.
+- Ověřeno 2026-12-19, start mimo Nauvis (`labs.starts_elsewhere` – výzkum s `unlock-space-location` = nauvis →
+  laboratoře zůstávají, `surface-property` `rt-town-research` = 1 na Nauvisu a podmínka `max 0` na cizích
+  laboratořích): unit 91/91, vanilla 72/72, Space Age 72/72, compat 9/9 všech 8 sestav, logy beze změny kromě
+  Lignumisu (laboratoře ponechány, specializace: přibylo dřevo-řezivo a cihly, protože recepty laboratoří se
+  už nerozkládají). Sonda: `can_place_entity` (ruční stavba) laboratoře na Lignumisu true, na Nauvisu false.
 - **Regresní porovnání logů:** před změnou odvozování uložit řádky `research-towns:` z `.test-run/<varianta>/create.log`
   každé sestavy, po změně porovnat (bez řádku `Checksum`, ten se mění s každou úpravou modu).
 

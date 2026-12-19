@@ -20,12 +20,15 @@ viz `ROADMAP.md`.
 
 ## Rozpracováno
 
-- 0.2.2 podle `docs/plans/2026-12-19-start-mimo-nauvis.md`: hotové kroky 1 (baseline logů 8 sestav v `.tmp/baseline`)
-  a 1b (oprava Krastoria 2 – vrak lodi „rušil“ železo a obvody; compat 8/8 všude, logy jinde beze změny).
+- 0.2.2 podle `docs/plans/2026-12-19-start-mimo-nauvis.md`: hotové kroky 1 (baseline logů 8 sestav v `.tmp/baseline`,
+  po každém kroku aktualizovaná), 1b (Krastorio 2 – vrak lodi „rušil“ železo a obvody; commitnuto), 2 (pořadí věd
+  podle odemčení receptu – záměrně změnilo Bob's a Lignumis) a 3 (start mimo Nauvis: laboratoře zůstávají, na
+  Nauvisu zakázané přes `surface-property`). Kroky 2 a 3 necommitnuté.
 
 ## Další krok
 
-1. Plán krok 2: pořadí věd – klíč max(první použití, odemčení receptu vědy).
+1. Plán krok 4: Nauvis smazaný jiným modem (`on_surface_cleared`) → první město znovu, až tam hráč dorazí;
+   compat kontrola „na startu jde zkoumat“.
 2. Ruční kontrola 0.2.1 ve hře: ikona ve jméně (popisek, mapa, chart tag), dřevo není ve spotřebě ani u domů.
 
 ## Otevřené otázky / slepé uličky
