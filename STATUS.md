@@ -21,19 +21,18 @@ viz `ROADMAP.md`.
 ## Rozpracováno
 
 - 0.2.2 podle `docs/plans/2026-12-19-start-mimo-nauvis.md`: hotové kroky 1 (baseline logů 8 sestav v `.tmp/baseline`,
-  po každém kroku aktualizovaná), 1b (Krastorio 2 – vrak lodi „rušil“ železo a obvody; commitnuto), 2 (pořadí věd
-  podle odemčení receptu – záměrně změnilo Bob's a Lignumis) a 3 (start mimo Nauvis: laboratoře zůstávají, na
-  Nauvisu zakázané přes `surface-property`). Kroky 2 a 3 necommitnuté.
+  po každém kroku aktualizovaná), 1b (Krastorio 2), 2 (pořadí věd podle odemčení receptu – záměrně změnilo Bob's
+  a Lignumis), 3 (start mimo Nauvis: laboratoře zůstávají, na Nauvisu zakázané) – commitnuto; 4 (Nauvis smazaný
+  jiným modem → první město po příchodu hráče) necommitnutý.
 
 ## Další krok
 
-1. Plán krok 4: Nauvis smazaný jiným modem (`on_surface_cleared`) → první město znovu, až tam hráč dorazí;
-   compat kontrola „na startu jde zkoumat“.
-2. Ruční kontrola 0.2.1 ve hře: ikona ve jméně (popisek, mapa, chart tag), dřevo není ve spotřebě ani u domů.
+1. Plán krok 5: specializace bez receptů, které na Nauvisu nejdou vyrobit (`surface_conditions`, Rubia).
+2. Ruční kontrola ve hře: 0.2.1 (ikona ve jméně, dřevo) a Lignumis (bod 27 checklistu v `docs/development.md`).
 
 ## Otevřené otázky / slepé uličky
 
-- **Lignumis 2.13.4 (2026-12-19): softlock na startu.** Hráč začíná na Lignumisu, Nauvis je smazaný a zamčený,
+- **Lignumis 2.13.4 (2026-12-19): softlock na startu – opraveno v 0.2.2 (kroky 3–4).** Hráč začíná na Lignumisu, Nauvis je smazaný a zamčený,
   my rušíme i `wood-lab` → po spouštěcím výzkumu `wood-science-pack` nejde nic zkoumat (0 laboratoří, 0 měst;
   ověřeno sondou za běhu). Obecné kontroly `compat.lua` prošly 7/7 – tohle nehlídají. Pořadí věd z hlášení
   hráče (červená, dřevo, zemědělská, modrá, zelená) se s výchozím nastavením nepotvrdilo (vyšlo dřevo, pára,

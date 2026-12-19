@@ -6,7 +6,8 @@
 
 Laboratoře ve hře nejsou. Zkoumá se v **radnicích** měst. Stručný návod je i ve hře v okně **Tipy a triky**.
 Výjimka: když hra začíná na jiné planetě (např. mod Lignumis), laboratoře zůstanou, ať jde zkoumat, než se dostaneš
-na Nauvis. Na Nauvisu je ale postavit nejde – tam zkoumají města.
+na Nauvis. Na Nauvisu je ale postavit nejde – tam zkoumají města. První partnerské město vznikne, až na Nauvis
+poprvé přiletíš.
 
 ## Města a partnerství
 

@@ -136,6 +136,11 @@ script.on_event(defines.events.on_tick, function(event) scheduler.run(event.tick
 script.on_nth_tick(levels.TOWN_INTERVAL, depots.resolve_unassigned)
 script.on_event(defines.events.on_object_destroyed, on_object_destroyed)
 script.on_event(defines.events.on_chunk_generated, worldgen.on_chunk_generated)
+script.on_event(defines.events.on_surface_cleared, worldgen.on_surface_cleared)
+script.on_event(defines.events.on_player_changed_surface, function(event)
+  local player = game.get_player(event.player_index)
+  if player then worldgen.on_arrival(player.surface, player.force) end
+end)
 script.on_event(defines.events.on_player_created, function(event) gui.ensure(game.get_player(event.player_index)) end)
 script.on_event(defines.events.on_gui_opened, gui.on_opened)
 script.on_event(defines.events.on_gui_closed, gui.on_closed)

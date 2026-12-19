@@ -93,6 +93,12 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   laboratořích): unit 91/91, vanilla 72/72, Space Age 72/72, compat 9/9 všech 8 sestav, logy beze změny kromě
   Lignumisu (laboratoře ponechány, specializace: přibylo dřevo-řezivo a cihly, protože recepty laboratoří se
   už nerozkládají). Sonda: `can_place_entity` (ruční stavba) laboratoře na Lignumisu true, na Nauvisu false.
+- Ověřeno 2026-12-19, povrch měst smazaný jiným modem (Lignumis volá `clear()` na Nauvisu ve svém `on_init`):
+  záznamy uklidí `on_object_destroyed` (se zpožděním – v ticku 1 ještě 5 mrtvých měst, v ticku 121 žádné),
+  `on_surface_cleared` nastaví `storage.first_town_pending`, první město postaví `on_player_changed_surface`
+  (Lignumis hráče teleportuje k (2, 2)). Nové compat kontroly „na startu jde zkoumat první vědu“ a „povrch měst
+  smazaný …“ (`remote arrive`); unit 91/91, vanilla 74/74, Space Age 74/74, compat 11/11 všech 8 sestav, logy
+  beze změny.
 - **Regresní porovnání logů:** před změnou odvozování uložit řádky `research-towns:` z `.test-run/<varianta>/create.log`
   každé sestavy, po změně porovnat (bez řádku `Checksum`, ten se mění s každou úpravou modu).
 
@@ -175,3 +181,6 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
     posílá nuly; zaškrtnout → vylepšování pokračuje s dřívějším postupem. Stav drží i po zavření okna a uložení.
 26. Port 2.1: save z 0.1.1 (Factorio 2.0) se načte ve 2.1 – města, domy, překladiště, tabule a panel radnice zůstanou;
     překladiště kapalin odebírá kapalinu; přepínač domů je zaškrtnutý.
+27. Lignumis (hra začíná na jiné planetě): na Lignumisu jde postavit dřevěnou i obyčejnou laboratoř a zkoumat;
+    po letu na Nauvis vznikne první partnerské město 100–200 dlaždic od přistání; laboratoř (i dřevěná z vraku)
+    na Nauvisu nejde postavit – tooltip ukáže podmínku „Výzkum dělají města“; radnice zkoumá normálně.

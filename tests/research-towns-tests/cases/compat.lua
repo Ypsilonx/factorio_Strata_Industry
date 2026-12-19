@@ -79,6 +79,42 @@ return {
       H.check(condition.property ~= worldgen.NO_LABS_PROPERTY, "radnice má podmínku")
     end
   end } } },
+  { name = "na startu jde zkoumat první vědu (partnerské město nebo postavitelná laboratoř)", steps = { { ticks = 1, run = function()
+    -- Chrání: Lignumis v 0.2.1 – Nauvis smazaný, laboratoře zrušené, hráč na startovní planetě nemohl zkoumat.
+    for _, t in ipairs(remote.call("research-towns", "list_towns")) do
+      if t.state == "partner" then return end
+    end
+    local first = set(inputs(1))
+    local buildable = {}
+    for _, recipe in pairs(prototypes.recipe) do
+      if not recipe.hidden then
+        for _, product in pairs(recipe.products) do
+          local item = product.type == "item" and prototypes.item[product.name]
+          if item and item.place_result then buildable[item.place_result.name] = true end
+        end
+      end
+    end
+    for name, lab in pairs(prototypes.get_entity_filtered({ { filter = "type", type = "lab" } })) do
+      if buildable[name] then
+        for _, pack in ipairs(lab.lab_inputs) do
+          if first[pack] then return end
+        end
+      end
+    end
+    H.check(false, "žádné partnerské město ani postavitelná laboratoř pro vědu úrovně 1")
+  end } } },
+  { name = "povrch měst smazaný jiným modem: záznamy uklizené, první město po příchodu hráče", steps = { { ticks = 120, run = function()
+    -- on_object_destroyed po smazání povrchu chodí se zpožděním (v ticku 1 ještě 5 mrtvých měst).
+    H.check(remote.call("research-towns", "stale_towns") == 0, "města s neexistující radnicí")
+    if not remote.call("research-towns", "first_town_pending") then return end
+    remote.call("research-towns", "arrive", worldgen.PLANET, "player")
+    local partner = false
+    for _, t in ipairs(remote.call("research-towns", "list_towns")) do
+      partner = partner or (t.state == "partner" and t.surface == worldgen.PLANET)
+    end
+    H.check(partner, "po příchodu na " .. worldgen.PLANET .. " nevzniklo první město")
+    H.check(not remote.call("research-towns", "first_town_pending"), "čekání na první město nezrušeno")
+  end } } },
   { name = "zrušené jsou jen předměty, ze kterých se staví laboratoř", steps = { { ticks = 1, run = function()
     -- Chrání: Krastorio 2 v 0.2.1 – vrak lodi (laboratoř) dával železo, mod skryl recepty železa a obvodů.
     for _, name in ipairs(H.levels_data().removed_labs) do

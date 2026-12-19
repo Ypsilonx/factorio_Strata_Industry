@@ -146,4 +146,20 @@ function M.ensure(again)
   M.ensure_first_town(surface, game.forces.player)
 end
 
+--- Jiný mod smazal povrch měst (Lignumis to dělá na startu, hráč začíná na své planetě). Radnice a budovy
+--- uklidí on_object_destroyed; první město vznikne znovu, až na planetu dorazí hráč (on_arrival).
+function M.on_surface_cleared(event)
+  local surface = game.surfaces[event.surface_index]
+  if surface and surface.name == M.SURFACE then storage.first_town_pending = true end
+end
+
+--- Hráč dorazil na povrch: čeká-li planeta měst po smazání na první město, postaví ho u spawnu.
+--- @param surface LuaSurface
+--- @param force LuaForce
+function M.on_arrival(surface, force)
+  if not storage.first_town_pending or surface.name ~= M.SURFACE then return end
+  storage.first_town_pending = nil
+  M.ensure_first_town(surface, force)
+end
+
 return M

@@ -87,6 +87,22 @@ remote.add_interface("research-towns", {
     local t = worldgen.ensure_first_town(game.surfaces[surface_name], game.forces[force_name])
     return t and t.id
   end,
+  --- Počet měst, jejichž radnice už neexistuje (testy: smazání povrchu jiným modem musí záznamy uklidit).
+  stale_towns = function()
+    local count = 0
+    for _, t in pairs(storage.towns) do
+      if not t.hall.valid then count = count + 1 end
+    end
+    return count
+  end,
+  --- Čeká planeta měst po smazání povrchu na první město? (testy)
+  first_town_pending = function()
+    return storage.first_town_pending == true
+  end,
+  --- Příchod hráče síly na povrch – stejná cesta jako on_player_changed_surface (testy; headless nemá hráče).
+  arrive = function(surface_name, force_name)
+    worldgen.on_arrival(game.surfaces[surface_name], game.forces[force_name or "player"])
+  end,
   --- Styl vykresleného spojení dvou budov ("garland" | "wood" | "glass"), nebo nil (testy).
   link_style = function(a, b)
     return network.link_style(a, b)

@@ -5,6 +5,7 @@ Version: 0.2.2
     - Bob's mods: the town levels now follow the real science order (red, green, military, blue, production, advanced logistic, utility…) – the toolbelt technologies use blue, advanced logistic and utility science long before they can be made. In existing saves the science a town asks for at a given level may change; town progress is kept.
   Compatibility:
     - Games that start on another planet (e.g. Lignumis): labs are no longer removed, so you can research before you reach Nauvis; on Nauvis itself labs cannot be built – there the towns do the research. Without such a mod nothing changes.
+    - When another mod wipes Nauvis at the start (Lignumis), the first partner town is built when you first arrive on Nauvis.
   Bugfixes:
     - Krastorio 2: iron plates, copper cables, iron gear wheels, electronic circuits and sentinels were treated as labs (the crashed spaceship research computer drops them when mined), so their recipes were hidden and replaced in other recipes. Only items that place a lab are removed now.
 ---------------------------------------------------------------------------------------------------
