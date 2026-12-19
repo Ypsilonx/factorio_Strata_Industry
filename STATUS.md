@@ -1,6 +1,6 @@
 # Stav projektu
 
-Aktualizováno: 2026-12-06
+Aktualizováno: 2026-12-19
 
 ## Cíl
 
@@ -20,18 +20,25 @@ viz `ROADMAP.md`.
 
 ## Rozpracováno
 
-- Nic.
+- 0.2.2 podle `docs/plans/2026-12-19-start-mimo-nauvis.md`: hotové kroky 1 (baseline logů 8 sestav v `.tmp/baseline`)
+  a 1b (oprava Krastoria 2 – vrak lodi „rušil“ železo a obvody; compat 8/8 všude, logy jinde beze změny).
 
 ## Další krok
 
-1. Ruční kontrola 0.2.1 ve hře: ikona ve jméně (popisek, mapa, chart tag), dřevo není ve spotřebě ani u domů.
-2. `run-tests.sh mods pymodpack`, až Py opraví načítání na 2.1.25.
-3. Krastorio 2 (`run-tests.sh mods Krastorio2`) – až bude verze pro 2.1.
+1. Plán krok 2: pořadí věd – klíč max(první použití, odemčení receptu vědy).
+2. Ruční kontrola 0.2.1 ve hře: ikona ve jméně (popisek, mapa, chart tag), dřevo není ve spotřebě ani u domů.
 
 ## Otevřené otázky / slepé uličky
 
-- Pyanodon 3.1.8 (`pyalienlife`) se na Factoriu 2.1.25 nenačte ani bez našeho modu („vessel“ pipe: Layers
-  variation count mismatch) – chyba Py, ne naše; compat test Py zatím nejde spustit.
+- **Lignumis 2.13.4 (2026-12-19): softlock na startu.** Hráč začíná na Lignumisu, Nauvis je smazaný a zamčený,
+  my rušíme i `wood-lab` → po spouštěcím výzkumu `wood-science-pack` nejde nic zkoumat (0 laboratoří, 0 měst;
+  ověřeno sondou za běhu). Obecné kontroly `compat.lua` prošly 7/7 – tohle nehlídají. Pořadí věd z hlášení
+  hráče (červená, dřevo, zemědělská, modrá, zelená) se s výchozím nastavením nepotvrdilo (vyšlo dřevo, pára,
+  červená, zelená, vojenská, modrá…) – asi jiná nastavení nebo mody.
+- Rubia 0.69.163: data v pořádku (7/7, pořadí věd rozumné); ve specializaci železa je recept
+  `biorecycle-bacteria-A-firearm-magazine`, který jde vyrobit jen na Rubii (`surface_conditions`).
+  Hlášení „znečištěné recepty“ zatím nereprodukováno.
+
 - Spotřebič města `rt-power-load` už není `hidden` (kvůli oknu elektrické sítě) – pokud by se nevhodně ukazoval
   v nabídkách entit (filtry plánovačů), řešit jinak.
 - Název složky repa / GitHubu `factorio_Strata_Industry` neodpovídá modu `research-towns` – přejmenování na `factorio_research-towns` odloženo (postup: paměť `~/.claude/projects/…`, junction `link-mod.sh`, GitHub + `remote set-url`, `SOURCE_URL` v `tools/publish.sh`, `docs/mod-portal.md`, cesty ve skillu `factorio-mod`, smazat `.test-run`).
