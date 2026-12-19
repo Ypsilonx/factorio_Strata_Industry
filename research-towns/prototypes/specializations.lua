@@ -94,6 +94,25 @@ local function containers(raw)
   return set
 end
 
+--- Jde recept vyrobit na planetě? Podmínky povrchu (surface_conditions) proti vlastnostem planety, chybějící
+--- vlastnost = výchozí hodnota surface-property. Neznámá planeta nebo planet = nil → bez omezení.
+--- (Rubia: biorecyklace dává železné pláty, ale jen na Rubii – bonus města na Nauvisu by tam nedával smysl.)
+--- @param planet string|nil jméno planety
+local function craftable_on(raw, recipe, planet)
+  local prototype = planet and raw.planet and raw.planet[planet]
+  if not prototype or not recipe.surface_conditions then return true end
+  local properties = prototype.surface_properties or {}
+  for _, condition in ipairs(recipe.surface_conditions) do
+    local value = properties[condition.property]
+    if value == nil then
+      local property = raw["surface-property"] and raw["surface-property"][condition.property]
+      value = property and property.default_value or 0
+    end
+    if (condition.min and value < condition.min) or (condition.max and value > condition.max) then return false end
+  end
+  return true
+end
+
 --- Hlavní výrobek receptu ({type, name}), nebo nil: main_product, jinak jediný výsledek.
 local function main_product(recipe)
   local results = recipe.results or {}
@@ -127,8 +146,9 @@ end
 --- @param raw table data.raw
 --- @param available fun(key: string): boolean dá se materiál („item/…“, „fluid/…“) získat? (science.availability)
 --- @param count integer
+--- @param planet string|nil planeta měst – výrobci jsou jen recepty, které tam jde vyrobit (nil = bez omezení)
 --- @return table[] { {type, name, recipes = string[]} } od nejpoužívanějšího (remíza podle jména)
-function M.collect(raw, available, count)
+function M.collect(raw, available, count, planet)
   local usage, producers, types = {}, {}, {}
   for name, recipe in pairs(raw.recipe) do
     if counts(recipe) then
@@ -141,7 +161,7 @@ function M.collect(raw, available, count)
         end
       end
     end
-    if real(recipe) then
+    if real(recipe) and craftable_on(raw, recipe, planet) then
       local product = main_product(recipe)
       if product then
         local key = product.type .. "/" .. product.name

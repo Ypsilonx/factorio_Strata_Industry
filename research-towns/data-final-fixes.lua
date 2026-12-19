@@ -60,7 +60,7 @@ mod_data.infinite = milestone(count)
 
 -- Specializace měst: nejpoužívanější vyrobitelné meziprodukty a recepty, kterým město dá bonus k produktivitě.
 mod_data.specializations = specializations.collect(data.raw, function(key) return availability[key] ~= nil end,
-  levels.SPEC_COUNT)
+  levels.SPEC_COUNT, worldgen.PLANET)
 for _, entry in ipairs(mod_data.specializations) do
   log("research-towns: specializace " .. entry.type .. "/" .. entry.name .. ": " .. table.concat(entry.recipes, ", "))
 end

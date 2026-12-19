@@ -77,6 +77,19 @@ return {
       "všechny recepty železa včetně lití, bez recyklace")
     A.eq(list[1].type, "item", "typ")
   end },
+  { "výběr: recepty, které na planetě měst nejdou vyrobit, nejsou výrobci (Rubia)", function()
+    -- Chrání: biorecyklace z Rubie (jen na Rubii) mezi recepty specializace železa.
+    local r = raw()
+    r["surface-property"] = { pressure = { name = "pressure", default_value = 1000 },
+      ["rubia-only"] = { name = "rubia-only", default_value = 0 } }
+    r.planet = { nauvis = { name = "nauvis", surface_properties = { pressure = 1000 } } }
+    r.recipe["iron-plate-alt"].surface_conditions = { { property = "rubia-only", min = 1 } }
+    r.recipe["cast-iron"].surface_conditions = { { property = "pressure", min = 1000, max = 1000 } }
+    local list = collect.collect(r, available, 1, "nauvis")
+    A.eq(table.concat(list[1].recipes, ","), "cast-iron,iron-plate", "bez receptu jen pro jinou planetu")
+    list = collect.collect(r, available, 1)
+    A.eq(#list[1].recipes, 3, "bez planety beze změny")
+  end },
   { "výběr: méně kandidátů než požadovaný počet vrátí všechny", function()
     local list = collect.collect(raw(), available, 50)
     for _, entry in ipairs(list) do

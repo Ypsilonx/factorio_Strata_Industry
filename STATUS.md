@@ -22,12 +22,12 @@ viz `ROADMAP.md`.
 
 - 0.2.2 podle `docs/plans/2026-12-19-start-mimo-nauvis.md`: hotové kroky 1 (baseline logů 8 sestav v `.tmp/baseline`,
   po každém kroku aktualizovaná), 1b (Krastorio 2), 2 (pořadí věd podle odemčení receptu – záměrně změnilo Bob's
-  a Lignumis), 3 (start mimo Nauvis: laboratoře zůstávají, na Nauvisu zakázané) – commitnuto; 4 (Nauvis smazaný
-  jiným modem → první město po příchodu hráče) necommitnutý.
+  a Lignumis), 3 (start mimo Nauvis), 4 (Nauvis smazaný jiným modem) – commitnuto; 5 (specializace jen z receptů
+  vyrobitelných na Nauvisu, Rubia) necommitnutý.
 
 ## Další krok
 
-1. Plán krok 5: specializace bez receptů, které na Nauvisu nejdou vyrobit (`surface_conditions`, Rubia).
+1. Plán krok 6: vydání 0.2.2 (verze v `info.json`, datum v changelogu, plné testy, worldgen, publikace).
 2. Ruční kontrola ve hře: 0.2.1 (ikona ve jméně, dřevo) a Lignumis (bod 27 checklistu v `docs/development.md`).
 
 ## Otevřené otázky / slepé uličky
@@ -37,9 +37,8 @@ viz `ROADMAP.md`.
   ověřeno sondou za běhu). Obecné kontroly `compat.lua` prošly 7/7 – tohle nehlídají. Pořadí věd z hlášení
   hráče (červená, dřevo, zemědělská, modrá, zelená) se s výchozím nastavením nepotvrdilo (vyšlo dřevo, pára,
   červená, zelená, vojenská, modrá…) – asi jiná nastavení nebo mody.
-- Rubia 0.69.163: data v pořádku (7/7, pořadí věd rozumné); ve specializaci železa je recept
-  `biorecycle-bacteria-A-firearm-magazine`, který jde vyrobit jen na Rubii (`surface_conditions`).
-  Hlášení „znečištěné recepty“ zatím nereprodukováno.
+- Rubia 0.69.163: specializace bez receptů jen pro Rubii – opraveno v 0.2.2. Hlášení „znečištěné recepty“ jinak
+  nereprodukováno – hráče požádat o seznam modů a snímek.
 
 - Spotřebič města `rt-power-load` už není `hidden` (kvůli oknu elektrické sítě) – pokud by se nevhodně ukazoval
   v nabídkách entit (filtry plánovačů), řešit jinak.

@@ -99,6 +99,10 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   (Lignumis hráče teleportuje k (2, 2)). Nové compat kontroly „na startu jde zkoumat první vědu“ a „povrch měst
   smazaný …“ (`remote arrive`); unit 91/91, vanilla 74/74, Space Age 74/74, compat 11/11 všech 8 sestav, logy
   beze změny.
+- Ověřeno 2026-12-19, specializace jen z receptů vyrobitelných na Nauvisu (`surface_conditions` proti
+  `planet.surface_properties`, chybějící vlastnost = `default_value` surface-property): unit 92/92, vanilla 74/74,
+  Space Age 74/74, compat 11/11 všech 8 sestav; logy beze změny kromě Rubie (ze specializace železa vypadl
+  `biorecycle-bacteria-A-firearm-magazine`).
 - **Regresní porovnání logů:** před změnou odvozování uložit řádky `research-towns:` z `.test-run/<varianta>/create.log`
   každé sestavy, po změně porovnat (bez řádku `Checksum`, ten se mění s každou úpravou modu).
 
