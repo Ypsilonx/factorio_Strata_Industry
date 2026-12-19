@@ -150,7 +150,30 @@ end
 --- uklidí on_object_destroyed; první město vznikne znovu, až na planetu dorazí hráč (on_arrival).
 function M.on_surface_cleared(event)
   local surface = game.surfaces[event.surface_index]
-  if surface and surface.name == M.SURFACE then storage.first_town_pending = true end
+  if not (surface and surface.name == M.SURFACE) then return end
+  storage.first_town_pending = true
+  -- Hráč, který na povrchu už stojí, by jinak čekal až do dalšího příletu.
+  for _, player in pairs(game.players) do
+    if player.surface == surface then M.on_arrival(surface, player.force) end
+  end
+end
+
+--- Režim „start mimo Nauvis“ (data stage laboratoře nerušila – mod-data restricted_labs) jednou za hru:
+--- nová hra si ho jen poznamená. Save z verze, která laboratoře rušila (Lignumis v 0.2.1 – softlock), dostane
+--- recepty laboratoří zpět (reset efektů výzkumů) a první město při příchodu na Nauvis, který Lignumis smazal.
+--- @param fresh boolean nová hra (on_init)
+function M.apply_start_elsewhere(fresh)
+  if storage.start_elsewhere_applied or not prototypes.mod_data["rt-levels"].data.restricted_labs then return end
+  storage.start_elsewhere_applied = true
+  if fresh then return end
+  for _, force in pairs(game.forces) do
+    if #force.players > 0 then force.reset_technology_effects() end
+  end
+  storage.first_town_pending = true
+  local surface = game.surfaces[M.SURFACE]
+  for _, player in pairs(game.players) do
+    if surface and player.surface == surface then M.on_arrival(surface, player.force) end
+  end
 end
 
 --- Hráč dorazil na povrch: čeká-li planeta měst po smazání na první město, postaví ho u spawnu.

@@ -159,7 +159,9 @@ function M.forbid_on(raw, property, own_prefix)
   local names = {}
   for name, lab in pairs(raw.lab or {}) do
     if name:sub(1, #own_prefix) ~= own_prefix then
-      local conditions = lab.surface_conditions or {}
+      -- Nová tabulka: cizí mod může mít jednu tabulku podmínek pro víc prototypů (i jiných než laboratoří).
+      local conditions = {}
+      for i, condition in ipairs(lab.surface_conditions or {}) do conditions[i] = condition end
       conditions[#conditions + 1] = { property = property, max = 0 }
       lab.surface_conditions = conditions
       names[#names + 1] = name

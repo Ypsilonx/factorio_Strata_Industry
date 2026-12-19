@@ -103,6 +103,11 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   `planet.surface_properties`, chybějící vlastnost = `default_value` surface-property): unit 92/92, vanilla 74/74,
   Space Age 74/74, compat 11/11 všech 8 sestav; logy beze změny kromě Rubie (ze specializace železa vypadl
   `biorecycle-bacteria-A-firearm-magazine`).
+- Revize kódu 0.2.2 (2026-12-19), opravy: `forbid_on` nemění sdílenou tabulku `surface_conditions` cizího modu;
+  `worldgen.apply_start_elsewhere` – save z 0.2.1 s Lignumisem dostane `reset_technology_effects` a čekání na první
+  město (ověřeno: save 0.2.1 s vyzkoumaným `wood-science-pack` → po aktualizaci `wood-lab` odemčený, čekání
+  nastavené); hráč stojící na smazaném Nauvisu dostane první město hned. Unit 92/92, vanilla 74/74, SA 74/74,
+  Lignumis compat 11/11, log beze změny.
 - **Regresní porovnání logů:** před změnou odvozování uložit řádky `research-towns:` z `.test-run/<varianta>/create.log`
   každé sestavy, po změně porovnat (bez řádku `Checksum`, ten se mění s každou úpravou modu).
 

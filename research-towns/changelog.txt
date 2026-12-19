@@ -6,6 +6,7 @@ Version: 0.2.2
   Compatibility:
     - Games that start on another planet (e.g. Lignumis): labs are no longer removed, so you can research before you reach Nauvis; on Nauvis itself labs cannot be built – there the towns do the research. Without such a mod nothing changes.
     - When another mod wipes Nauvis at the start (Lignumis), the first partner town is built when you first arrive on Nauvis.
+    - Lignumis saves from 0.2.1 (stuck without labs) get their lab recipes back after the update, and the first partner town appears when you arrive on Nauvis.
     - Town specializations only boost recipes that can be crafted on Nauvis (e.g. not the Rubia-only biorecycling recipe for iron plates).
   Bugfixes:
     - Krastorio 2: iron plates, copper cables, iron gear wheels, electronic circuits and sentinels were treated as labs (the crashed spaceship research computer drops them when mined), so their recipes were hidden and replaced in other recipes. Only items that place a lab are removed now.

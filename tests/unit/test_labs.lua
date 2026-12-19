@@ -99,8 +99,10 @@ return {
   { "zákaz laboratoří na planetě měst: cizí laboratoře ano, vlastní ne, stávající podmínky zůstanou", function()
     local r = raw()
     r.lab["rt-town-hall-1"] = { name = "rt-town-hall-1" }
-    r.lab["lab-2"].surface_conditions = { { property = "pressure", min = 100 } }
+    local shared = { { property = "pressure", min = 100 } }
+    r.lab["lab-2"].surface_conditions = shared
     local names = labs.forbid_on(r, "rt-town-research", "rt-")
+    A.eq(#shared, 1, "sdílená tabulka cizího modu beze změny")
     A.eq(table.concat(names, ","), "lab,lab-2", "omezené laboratoře")
     A.eq(r.lab.lab.surface_conditions[1].property, "rt-town-research", "podmínka")
     A.eq(r.lab.lab.surface_conditions[1].max, 0, "max 0")
