@@ -98,6 +98,8 @@ The number and spacing of towns are set with the **Towns** slider in the map gen
 - Tested with Bob's mods 3.0, Angel's mods 2.1, Krastorio 2 and Pyanodon 3.1 (`pymodpack`): sciences, milestones
   and specializations are derived automatically, all labs are replaced by town halls.
 - Labs from other mods are removed (their recipes are hidden); labs already built in a save keep working.
+- Planet mods: tested with Lignumis and Planet Rubia; town specializations only boost recipes that can be
+  crafted on Nauvis.
 - Mods that start the game on another planet (tested with Lignumis): labs stay, so you can research before you
   reach Nauvis, but they cannot be built on Nauvis – there the towns do the research.
 - Recipes of other mods that use a lab as an ingredient (e.g. the greenhouse of Simply Greenhouse) get the

@@ -1,9 +1,9 @@
 {
   "name": "research-towns",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "title": "Research Towns",
   "author": "Ypsilonx",
   "factorio_version": "2.1",
-  "description": "Labs are replaced by towns: research happens in the town halls of the people of Nauvis. Find their villages on the map, become their partner and supply them with science packs, goods, fluids and power. A village of wood and thatch grows into a city of science through five eras - build houses, gain specializations (productivity bonus), clean the air, rebuild ruins after biter attacks. Works with Space Age and overhaul mods (Bob's, Pyanodon).",
+  "description": "Labs are replaced by towns: research happens in the town halls of the people of Nauvis. Find their villages on the map, become their partner and supply them with science packs, goods, fluids and power. A village of wood and thatch grows into a city of science through five eras - build houses, gain specializations (productivity bonus), clean the air, rebuild ruins after biter attacks. Works with Space Age, overhaul mods (Bob's, Angel's, Krastorio 2, Pyanodon) and planet mods (Lignumis, Rubia).",
   "dependencies": ["base >= 2.1.0", "? pypostprocessing"]
 }

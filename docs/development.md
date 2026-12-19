@@ -121,7 +121,8 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   --mod-directory .test-run/vanilla/mods --generate-map-preview preview.png --map-gen-seed 123`.
 
 ## Vydání na portál
-- Před vydáním: unit, vanilla, Space Age a compat (Bob's, `pymodpack`) zelené, ruční kontrola níže, `version`
+- Před vydáním: unit, vanilla, Space Age, `worldgen` a compat (Bob's, Angel's, Krastorio2, `pymodpack`, Lignumis,
+  Rubia) zelené + regresní porovnání logů (viz Kompatibilita), ruční kontrola níže, `version`
   v `info.json` a sekce v `changelog.txt`.
 - API klíč: výchozí `~/.factorio-api-key/all_api_key.txt`, jiný přes `FACTORIO_API_KEY_FILE`.
 - `bash tools/publish.sh --new --dry-run` – kontroly bez odeslání; `--new` první vydání (založí mod, nastaví
