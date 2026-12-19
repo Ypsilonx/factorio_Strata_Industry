@@ -1,4 +1,8 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.2
+  Bugfixes:
+    - Krastorio 2: iron plates, copper cables, iron gear wheels, electronic circuits and sentinels were treated as labs (the crashed spaceship research computer drops them when mined), so their recipes were hidden and replaced in other recipes. Only items that place a lab are removed now.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.1
 Date: 2026-12-06
   Changes:

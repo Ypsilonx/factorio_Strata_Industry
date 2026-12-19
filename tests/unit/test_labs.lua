@@ -9,6 +9,13 @@ local function raw()
       lab = { name = "lab", minable = { result = "lab" } },
       ["lab-2"] = { name = "lab-2", minable = { results = { { type = "item", name = "lab-2", amount = 1 } } } },
     },
+    item = {
+      lab = { name = "lab", place_result = "lab" },
+      ["copper-cable"] = { name = "copper-cable" },
+    },
+    ["item-with-entity-data"] = {
+      ["lab-2"] = { name = "lab-2", place_result = "lab-2" },
+    },
     recipe = {
       lab = { name = "lab", results = { { type = "item", name = "lab", amount = 1 } } },
       ["lab-2"] = { name = "lab-2", enabled = false, results = { { type = "item", name = "lab-2", amount = 1 } } },
@@ -29,6 +36,15 @@ return {
   { "předměty laboratoří", function()
     local items = labs.lab_items(raw())
     A.truthy(items.lab and items["lab-2"], "lab i lab-2")
+  end },
+  { "vytěžení laboratoře nedělá z výsledků laboratoře (vrak lodi Krastoria 2)", function()
+    -- Chrání: K2 0.2.1 – vrak dával železo a kabely, mod skryl jejich recepty.
+    local r = raw()
+    r.lab.wreck = { name = "wreck", minable = { results = {
+      { type = "item", name = "copper-cable", amount_min = 4, amount_max = 8 } } } }
+    A.truthy(not labs.lab_items(r)["copper-cable"], "kabel není laboratoř")
+    labs.remove(r, "rt-house")
+    A.truthy(not r.recipe["copper-cable"].hidden, "recept kabelu zůstal")
   end },
   { "recepty laboratoří skryté a neodemykané", function()
     local r = raw()

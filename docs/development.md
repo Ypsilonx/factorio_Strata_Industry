@@ -77,6 +77,14 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
 - Ověřeno 2026-10-23, port na Factorio 2.1.23: unit 84/84, vanilla 67/67, Space Age 67/67, Bob's 3.0 (16 modů `bob*`)
   compat 7/7 (16 úrovní), `pymodpack` 3.1 compat 7/7. Změny 2.1: recyklace v modu `recycler`, kategorie receptu jen
   `categories`, vědy typu `item` (specializace je vyřazují podle surovin výzkumů), kapaliny `get_fluid`/`remove_fluid(1, …)`.
+- Ověřeno 2026-12-19 (Factorio 2.1.25), oprava Krastoria 2 (předmět laboratoře = `place_result` laboratoř, ne výsledek
+  vytěžení – vrak lodi K2 dával železo a obvody): unit 88/88, vanilla 71/71, Space Age 71/71, compat 8/8 s Bob's 3.0
+  (17 modů), Angel's 2.1 (`angelsbioprocessing` + závislosti, 8 úrovní), Krastorio 2 2.1.4 (11 úrovní), `pymodpack`
+  3.1 (Py 3.1.9 se na 2.1.25 už načte, 11 úrovní), Lignumis 2.13.4, Rubia 0.69.163. Log `research-towns:` je proti
+  stavu před opravou beze změny u všech sestav kromě Krastoria (jen ty laboratoře, milníky a specializace, které chyba
+  rozbila).
+- **Regresní porovnání logů:** před změnou odvozování uložit řádky `research-towns:` z `.test-run/<varianta>/create.log`
+  každé sestavy, po změně porovnat (bez řádku `Checksum`, ten se mění s každou úpravou modu).
 
 ## Testy
 - `bash tools/run-unit.sh` – čistá logika.

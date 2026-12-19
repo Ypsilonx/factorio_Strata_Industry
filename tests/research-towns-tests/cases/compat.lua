@@ -61,6 +61,14 @@ return {
       end
     end
   end } } },
+  { name = "zrušené jsou jen předměty, ze kterých se staví laboratoř", steps = { { ticks = 1, run = function()
+    -- Chrání: Krastorio 2 v 0.2.1 – vrak lodi (laboratoř) dával železo, mod skryl recepty železa a obvodů.
+    for _, name in ipairs(H.levels_data().removed_labs) do
+      local item = prototypes.item[name]
+      local result = item and item.place_result
+      H.check(result and result.type == "lab", "zrušen předmět " .. name .. ", který není laboratoř")
+    end
+  end } } },
   { name = "žádný neskrytý recept nemá laboratoř jako surovinu", steps = { { ticks = 1, run = function()
     for name, recipe in pairs(prototypes.recipe) do
       if not recipe.hidden then

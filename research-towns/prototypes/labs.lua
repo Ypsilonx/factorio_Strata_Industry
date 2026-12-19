@@ -7,15 +7,19 @@ local function id(value)
   return value
 end
 
---- Množina předmětů, ze kterých se staví laboratoře.
+--- Typy předmětů, které se dají postavit (mají place_result).
+local PLACEABLE_TYPES = { "item", "item-with-entity-data" }
+
+--- Množina předmětů, ze kterých se staví laboratoře (place_result je laboratoř).
+--- Ne podle vytěžení laboratoře: vrak lodi v Krastoriu 2 je laboratoř, ze které padají železné pláty a obvody –
+--- ty by se jinak „zrušily“ jako laboratoře.
 --- @return table<string, true>
 function M.lab_items(raw)
   local items = {}
-  for _, lab in pairs(raw.lab or {}) do
-    local minable = lab.minable
-    if minable then
-      if minable.result then items[minable.result] = true end
-      for _, product in ipairs(minable.results or {}) do items[product.name] = true end
+  for _, item_type in ipairs(PLACEABLE_TYPES) do
+    for name, item in pairs(raw[item_type] or {}) do
+      local result = id(item.place_result)
+      if result and raw.lab and raw.lab[result] then items[name] = true end
     end
   end
   return items

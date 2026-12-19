@@ -34,7 +34,8 @@ local function milestone(level)
   return resolved
 end
 
-local mod_data = { level_count = count, sciences = {}, upgrade = {} }
+-- removed_labs čtou jen testy (compat: zrušit se smí jen předmět, ze kterého se staví laboratoř).
+local mod_data = { level_count = count, sciences = {}, upgrade = {}, removed_labs = lab_names }
 log("research-towns: " .. count .. " úrovní (věd)")
 for level = 1, count do
   hall.create(level, count, sciences[level])
