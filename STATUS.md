@@ -17,7 +17,7 @@ viz `ROADMAP.md`.
   nové shrnutí na portálu (dohledatelnost) a tag `fluids`. Testy 2.1.25: unit 87/87, vanilla 70/70,
   Space Age 70/70, Bob's 3.0 compat 7/7, worldgen 1/1; `pymodpack` neověřen (viz níže); ruční kontrola ve hře
   nebyla.
-- Připraveno 0.2.2 (2026-12-19, podle hlášení hráčů s Lignumisem a Rubií): oprava Krastoria 2 (vrak lodi
+- Vydáno 0.2.2 (2026-12-19, tag `v0.2.2`, podle hlášení hráčů s Lignumisem a Rubií): oprava Krastoria 2 (vrak lodi
   „rušil“ železo a obvody), pořadí věd podle odemčení receptu (změnilo Bob's – toolbelty), start mimo Nauvis
   (Lignumis: laboratoře zůstávají, na Nauvisu zakázané; první město po příchodu; savy 0.2.1 opravené),
   specializace jen z receptů vyrobitelných na Nauvisu (Rubia). Revize kódu – 3 nálezy opravené. Testy 2.1.25:
@@ -26,13 +26,13 @@ viz `ROADMAP.md`.
 
 ## Rozpracováno
 
-- Vydání 0.2.2: commit připraven, čeká na publikaci (`bash tools/publish.sh --details`) a tag `v0.2.2`.
+- Nic.
 
 ## Další krok
 
 1. Ruční kontrola ve hře: Lignumis (bod 27 checklistu v `docs/development.md`), 0.2.1 (ikona ve jméně, dřevo).
-2. Publikace 0.2.2 na portál (`--details` – nové shrnutí a popis), tag `v0.2.2`.
-3. Hráči s Lignumisem / Rubií odpovědět na portálu (co je opravené; u Rubie poprosit o seznam modů).
+2. Hráčům s Lignumisem / Rubií odpovědět na portálu (co je opravené v 0.2.2; u Rubie poprosit o seznam modů
+   a snímek – „znečištěné recepty“ nereprodukováno).
 
 ## Otevřené otázky / slepé uličky
 
