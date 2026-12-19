@@ -55,6 +55,26 @@ return {
     A.eq(science.new_at(bands, 3), "blue", "úroveň 3 otevírá blue")
     A.eq(science.new_at(bands, 9), nil, "neexistující úroveň")
   end },
+  { "věda použitá dřív, než jde vyrobit, se řadí podle odemčení receptu", function()
+    -- Chrání: hlášení s Lignumisem – věda z pozdní planety skončila na úrovni 3 kvůli jednomu „ujetému“ výzkumu.
+    local r = raw()
+    r.technology["t-early-ag"] = { name = "t-early-ag", prerequisites = { "t-red" }, effects = {},
+      unit = { count = 10, time = 5, ingredients = { { "red", 1 }, { "ag", 1 } } } }
+    r.technology["t-ag"] = { name = "t-ag", prerequisites = { "t-blue" }, research_trigger = { type = "craft-item", item = "gear" },
+      effects = { { type = "unlock-recipe", recipe = "ag" } } }
+    r.recipe.ag = { name = "ag", enabled = false, results = { { type = "item", name = "ag", amount = 1 } } }
+    -- Věda s receptem od začátku a odemčená před prvním použitím: pořadí se nemění.
+    r.recipe.red = { name = "red", results = { { type = "item", name = "red", amount = 1 } } }
+    r.recipe.green = { name = "green", enabled = false, results = { { type = "item", name = "green", amount = 1 } } }
+    table.insert(r.technology["t-red"].effects, { type = "unlock-recipe", recipe = "green" })
+    local bands, count = science.bands(r)
+    A.eq(bands.red, 1, "red")
+    A.eq(bands.green, 2, "green")
+    A.eq(bands.blue, 3, "blue")
+    A.eq(bands.mil, 4, "mil")
+    A.eq(bands.ag, 5, "ag až po odemčení receptu (t-ag hloubka 4)")
+    A.eq(count, 5, "počet úrovní")
+  end },
   { "vědy úrovní jsou kumulativní", function()
     local bands, count = science.bands(raw())
     local list = science.sciences(bands, count)

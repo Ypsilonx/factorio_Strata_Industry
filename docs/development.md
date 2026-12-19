@@ -83,6 +83,11 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   3.1 (Py 3.1.9 se na 2.1.25 už načte, 11 úrovní), Lignumis 2.13.4, Rubia 0.69.163. Log `research-towns:` je proti
   stavu před opravou beze změny u všech sestav kromě Krastoria (jen ty laboratoře, milníky a specializace, které chyba
   rozbila).
+- Ověřeno 2026-12-19, pořadí věd (klíč = max(první použití, odemčení receptu vědy + 1)): unit 89/89, vanilla 71/71,
+  Space Age 71/71, compat 8/8 všech 8 sestav. Beze změny vanilla, SA, Angel's, Krastorio 2, Py, Rubia. Změna záměrně:
+  Bob's (toolbelt-2/3/4 používají modrou, adv. logistickou a utility vědu v hloubce 9–11, recepty se odemykají
+  v hloubce 17–20) → červená, zelená, vojenská, modrá, production, adv. logistická, utility; Lignumis
+  (`active-noise-cancelling` používá vesmírnou vědu před jejím odemčením) → utility před vesmírnou.
 - **Regresní porovnání logů:** před změnou odvozování uložit řádky `research-towns:` z `.test-run/<varianta>/create.log`
   každé sestavy, po změně porovnat (bez řádku `Checksum`, ten se mění s každou úpravou modu).
 

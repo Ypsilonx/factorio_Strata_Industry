@@ -1,5 +1,8 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.2.2
+  Changes:
+    - A science pack is never placed in a town level before its recipe can be unlocked, even if some technology of another mod uses it earlier. Fixes odd science orders in some modpacks. Unchanged in the base game, Space Age, Angel's, Krastorio 2 and Pyanodon.
+    - Bob's mods: the town levels now follow the real science order (red, green, military, blue, production, advanced logistic, utility…) – the toolbelt technologies use blue, advanced logistic and utility science long before they can be made. In existing saves the science a town asks for at a given level may change; town progress is kept.
   Bugfixes:
     - Krastorio 2: iron plates, copper cables, iron gear wheels, electronic circuits and sentinels were treated as labs (the crashed spaceship research computer drops them when mined), so their recipes were hidden and replaced in other recipes. Only items that place a lab are removed now.
 ---------------------------------------------------------------------------------------------------

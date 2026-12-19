@@ -35,8 +35,40 @@ function M.tech_depths(raw)
   return depth
 end
 
---- Rozdělí vědy používané výzkumy do úrovní: nejranější věda(y) = úroveň 1, každá další věda (podle hloubky
---- prvního výzkumu, který ji používá, při shodě podle jména) otevírá další úroveň.
+--- Hloubka odemčení předmětů: nejmenší hloubka použitelného výzkumu, který odemyká neskrytý recept předmětu;
+--- recept dostupný od začátku = 0. Předměty bez receptu chybí.
+--- @param depths table<string, integer> hloubky výzkumů (tech_depths)
+--- @return table<string, integer> jméno předmětu → hloubka
+function M.unlock_depths(raw, depths)
+  local recipe_depth = {}
+  for name, tech in pairs(raw.technology) do
+    if usable(tech) then
+      for _, effect in ipairs(tech.effects or {}) do
+        if effect.type == "unlock-recipe" and (not recipe_depth[effect.recipe] or depths[name] < recipe_depth[effect.recipe]) then
+          recipe_depth[effect.recipe] = depths[name]
+        end
+      end
+    end
+  end
+  local result = {}
+  for name, recipe in pairs(raw.recipe) do
+    local depth = recipe.enabled ~= false and 0 or recipe_depth[name]
+    if not recipe.hidden and depth then
+      for _, product in ipairs(recipe.results or {}) do
+        if (product.type or "item") == "item" and (not result[product.name] or depth < result[product.name]) then
+          result[product.name] = depth
+        end
+      end
+    end
+  end
+  return result
+end
+
+--- Rozdělí vědy používané výzkumy do úrovní: nejranější věda(y) = úroveň 1, každá další věda otevírá další úroveň.
+--- Klíč vědy = hloubka prvního výzkumu, který ji používá, ale nejméně o 1 víc než hloubka odemčení jejího receptu
+--- (modpack může mít výzkum, který vědu používá dřív, než jde vyrobit – hlášení hráče s Lignumisem: zemědělská
+--- věda na úrovni 3).
+--- Ve hrách, kde je věda odemčená před prvním použitím, klíč = hloubka prvního použití. Při shodě podle jména.
 --- @return table<string, integer> věda → úroveň, integer počet úrovní
 function M.bands(raw)
   local depths = M.tech_depths(raw)
@@ -48,6 +80,10 @@ function M.bands(raw)
         if not tier[pack] or depths[name] < tier[pack] then tier[pack] = depths[name] end
       end
     end
+  end
+  local unlock = M.unlock_depths(raw, depths)
+  for pack, depth in pairs(tier) do
+    if unlock[pack] and unlock[pack] + 1 > depth then tier[pack] = unlock[pack] + 1 end
   end
   local packs = {}
   for pack in pairs(tier) do packs[#packs + 1] = pack end
