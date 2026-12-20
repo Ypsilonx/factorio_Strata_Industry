@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.2.3
-Date: ????
+Date: 2026-12-20
   Bugfixes:
     - Krastorio 2 Spaced Out: research was stuck at the start – the mod sets the automation science pack technology to "craft a lab" and removes the basic tech card only after Research Towns ran, so the lab could never be crafted and level 1 towns asked for a card that no longer exists. Research Towns now runs after Krastorio 2 Spaced Out.
 ---------------------------------------------------------------------------------------------------

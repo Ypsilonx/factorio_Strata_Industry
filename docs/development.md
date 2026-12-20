@@ -112,6 +112,10 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   město (ověřeno: save 0.2.1 s vyzkoumaným `wood-science-pack` → po aktualizaci `wood-lab` odemčený, čekání
   nastavené); hráč stojící na smazaném Nauvisu dostane první město hned. Unit 92/92, vanilla 74/74, SA 74/74,
   Lignumis compat 11/11, log beze změny.
+- Ověřeno 2026-12-20 (Factorio 2.1.25), 0.2.3 – `? Krastorio2-spaced-out`: unit 92/92, vanilla 76/76, Space Age
+  76/76, worldgen 1/1, compat 13/13 s K2SO 2.0.19 (15 úrovní, úroveň 1 = červená věda; bez opravy 3 selhání),
+  Krastorio2 2.1.4, Bob's 3.0, `pymodpack` 3.1, Angel's 2.1 (8 úrovní), Lignumis 2.13.4 (14), Rubia 0.69.163 (14).
+  Ostatní sestavy K2SO nenačítají, pořadí final-fixes se u nich nemění.
 - **Regresní porovnání logů:** před změnou odvozování uložit řádky `research-towns:` z `.test-run/<varianta>/create.log`
   každé sestavy, po změně porovnat (bez řádku `Checksum`, ten se mění s každou úpravou modu).
 

@@ -26,14 +26,15 @@ viz `ROADMAP.md`.
 
 ## Rozpracováno
 
-- 0.2.3 (necommitnuto): Krastorio 2 Spaced Out – softlock na startu (jeho final-fixes běžel po nás: spouštěč
-  červené vědy „vyrob laboratoř“, skrytá `kr-basic-tech-card` na úrovni 1). Oprava `? Krastorio2-spaced-out`,
-  2 nové obecné compat kontroly, `tools/fetch-mods.sh` (cache cizích modů). Testy 2.1.25: unit 92/92, vanilla
-  76/76, SA 76/76, compat 13/13 K2SO 2.0.19, Krastorio2 2.1.4, Bob's, Py. Před vydáním ještě Angel's, Lignumis, Rubia.
+- 0.2.3 připravené k publikaci (2026-12-20): Krastorio 2 Spaced Out – softlock na startu (jeho final-fixes běžel
+  po nás: spouštěč červené vědy „vyrob laboratoř“, skrytá `kr-basic-tech-card` na úrovni 1). Oprava
+  `? Krastorio2-spaced-out`, 2 nové obecné compat kontroly, `tools/fetch-mods.sh` (cache cizích modů). Testy
+  kompletní (viz `docs/development.md`), ruční kontrola ve hře nebyla.
 
 ## Další krok
 
-1. Vydat 0.2.3 (datum v changelogu, verze v `info.json`), hráči s K2SO odpovědět.
+1. Publikovat 0.2.3 (`bash tools/publish.sh --details`), tag `v0.2.3`, hráči s K2SO odpovědět (text v konverzaci
+   2026-12-20: příčina, oprava, smazat jeho patch, hranice kompatibility).
 2. Ruční kontrola ve hře: Lignumis (bod 27 checklistu v `docs/development.md`), 0.2.1 (ikona ve jméně, dřevo).
 3. Hráčům s Lignumisem / Rubií odpovědět na portálu (co je opravené v 0.2.2; u Rubie poprosit o seznam modů
    a snímek – „znečištěné recepty“ nereprodukováno).
