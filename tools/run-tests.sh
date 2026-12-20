@@ -14,6 +14,7 @@ shift || true
 RUN="$ROOT/.test-run/$VARIANT"
 RUN_W="$(cygpath -m "$RUN")"
 MODS_SOURCE="${MODS_SOURCE:-$APPDATA/Factorio/mods}"
+MODS_CACHE="${MODS_CACHE:-$ROOT/.test-run/mods-cache}"
 
 rm -rf "$RUN"
 mkdir -p "$RUN/mods" "$RUN/write-data"
@@ -41,7 +42,9 @@ add_mod() {
   [ "$name" = "core" ] && return 0
   local zip
   zip="$(ls "$MODS_SOURCE"/"${name}"_*.zip 2>/dev/null | grep -E "/${name}_[0-9.]+\.zip$" | sort -V | tail -1 || true)"
-  if [ -z "$zip" ]; then echo "Mod $name není v $MODS_SOURCE"; exit 1; fi
+  # Co hráč nemá stažené, vezme se z cache tools/fetch-mods.sh.
+  [ -z "$zip" ] && zip="$(ls "$MODS_CACHE"/"${name}"_*.zip 2>/dev/null | grep -E "/${name}_[0-9.]+\.zip$" | sort -V | tail -1 || true)"
+  if [ -z "$zip" ]; then echo "Mod $name není v $MODS_SOURCE ani v $MODS_CACHE (stáhni: tools/fetch-mods.sh $name)"; exit 1; fi
   cp "$zip" "$RUN/mods/"
   EXTRA+=("$name")
   # Povinné závislosti: bez prefixu ?, (?), ! a ~ (ten je povinný, jen nemění pořadí načítání);
