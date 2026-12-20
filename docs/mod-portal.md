@@ -95,7 +95,7 @@ The number and spacing of towns are set with the **Towns** slider in the map gen
 ## Compatibility
 
 - Factorio 2.1, base game and Space Age. Version 0.1.x of the mod is for Factorio 2.0.
-- Tested with Bob's mods 3.0, Angel's mods 2.1, Krastorio 2 and Pyanodon 3.1 (`pymodpack`): sciences, milestones
+- Tested with Bob's mods 3.0, Angel's mods 2.1, Krastorio 2 (with and without Spaced Out) and Pyanodon 3.1 (`pymodpack`): sciences, milestones
   and specializations are derived automatically, all labs are replaced by town halls.
 - Labs from other mods are removed (their recipes are hidden); labs already built in a save keep working.
 - Planet mods: tested with Lignumis and Planet Rubia; town specializations only boost recipes that can be

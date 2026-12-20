@@ -26,7 +26,9 @@ Doména: factorio-mod (+ blender-workflow pro grafiku) – obecná pravidla jsou
 ## Rozhodnutí a pravidla tohoto projektu
 
 - Úroveň města = jedna věda; vědy, suroviny milníků, laboratoře i specializace se odvozují z `data.raw` ve final-fixes (kompatibilita s overhauly).
-- `info.json` má `? pypostprocessing` – Py dopočítává prerekvizity výzkumů, náš final-fixes musí běžet po něm.
+- `info.json` má `? pypostprocessing` a `? Krastorio2-spaced-out` – oba mění strom výzkumů ve final-fixes, náš musí
+  běžet po nich (Factorio řadí podle hloubky závislostí, ne abecedně). Overhaul, který ve final-fixes mění vědy,
+  spouštěče nebo laboratoře, potřebuje stejnou závislost.
 - Rušené laboratoře se v cizích receptech nahrazují surovinami receptu laboratoře (`labs.remove`), recyklace se přegeneruje.
 - Soubory `*_sprites.lua` a `shared/night_lights.lua` generuje `build_hall.py --install` – ručně neupravovat.
 

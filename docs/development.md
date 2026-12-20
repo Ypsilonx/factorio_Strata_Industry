@@ -61,6 +61,10 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   `recycler`, odemyká ji výzkum recycling) se pro ně přegeneruje. Hlídá compat kontrola „žádný neskrytý recept nemá laboratoř jako surovinu“.
 - `info.json` má volitelnou závislost `? pypostprocessing` – Py si v něm teprve dopočítává prerekvizity výzkumů,
   náš final-fixes musí běžet až po něm (jinak skončí všechny vědy na úrovni 1).
+- Stejně `? Krastorio2-spaced-out` – K2SO ve final-fixes nastaví výzkumu `automation-science-pack` spouštěč
+  „vyrob laboratoř“, přidá výzkum `kr-laboratory` a skryje `kr-basic-tech-card`. Factorio řadí mody podle hloubky
+  závislostí (K2SO → Krastorio2 → base je hlubší než my), takže bez závislosti běžel po nás. Obecně hlídají
+  compat kontroly „žádný výzkum se nespouští … laboratoře“ a „každou vědu radnic jde vyrobit …“.
 - Ověřeno 2026-10-05 (Factorio 2.0.77), plán 1b (úroveň = věda), unit 53/53, vanilla 37/37, Space Age 37/37:
   - Bob's (17 modů `bob*`): odstraněno `lab`, `bob-burner-lab`, `bob-lab-2`, `bob-lab-alien`; 16 úrovní; compat 5/5.
   - `pymodpack`: odstraněno `lab`; 11 úrovní; milníky bez vynechání; compat 5/5.
@@ -114,14 +118,16 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
 ## Testy
 - `bash tools/run-unit.sh` – čistá logika.
 - `bash tools/run-tests.sh vanilla` a `space-age` – integrační testy.
-- `bash tools/run-tests.sh mods <mod>…` – kompatibilita (jen `cases/compat.lua`).
+- `bash tools/run-tests.sh mods <mod>…` – kompatibilita (jen `cases/compat.lua`). Mody, které nejsou
+  v `%APPDATA%/Factorio/mods`, stáhne `bash tools/fetch-mods.sh <mod>…` (i se závislostmi, release pro 2.1)
+  do `.test-run/mods-cache`, kde je `run-tests.sh` najde sám. Krastorio: `Krastorio2` a `Krastorio2-spaced-out`.
 - `bash tools/run-tests.sh worldgen` – pomalý test minima měst (nejnižší četnost, 3 seedy, ~1,5 min);
   2026-10-06: 25 / 31 / 30 měst do 1 500 dlaždic.
 - Náhled mapy s modem (po `run-tests.sh vanilla`): `factorio --config .test-run/vanilla/config.ini
   --mod-directory .test-run/vanilla/mods --generate-map-preview preview.png --map-gen-seed 123`.
 
 ## Vydání na portál
-- Před vydáním: unit, vanilla, Space Age, `worldgen` a compat (Bob's, Angel's, Krastorio2, `pymodpack`, Lignumis,
+- Před vydáním: unit, vanilla, Space Age, `worldgen` a compat (Bob's, Angel's, Krastorio2, Krastorio2-spaced-out, `pymodpack`, Lignumis,
   Rubia) zelené + regresní porovnání logů (viz Kompatibilita), ruční kontrola níže, `version`
   v `info.json` a sekce v `changelog.txt`.
 - API klíč: výchozí `~/.factorio-api-key/all_api_key.txt`, jiný přes `FACTORIO_API_KEY_FILE`.

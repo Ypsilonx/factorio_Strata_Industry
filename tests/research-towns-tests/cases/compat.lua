@@ -62,6 +62,36 @@ return {
       end
     end
   end } } },
+  { name = "žádný výzkum se nespouští výrobou ani stavbou laboratoře", steps = { { ticks = 1, run = function()
+    -- Chrání: Krastorio 2 Spaced Out v 0.2.2 – jeho final-fixes po nás nastavil automation-science-pack
+    -- na výrobu laboratoře, kterou jsme zrušili → červená věda nešla nikdy odemknout.
+    if H.levels_data().restricted_labs then return end -- start mimo Nauvis: laboratoře zůstávají
+    -- ItemIDFilter / EntityIDFilter přichází jako tabulka s name.
+    local function id(value) return type(value) == "table" and value.name or value end
+    for name, tech in pairs(prototypes.technology) do
+      local trigger = tech.research_trigger
+      local item = trigger and trigger.type == "craft-item" and prototypes.item[id(trigger.item)]
+      local entity = (item and item.place_result)
+        or (trigger and trigger.type == "build-entity" and prototypes.entity[id(trigger.entity)])
+      if entity and entity.type == "lab" then
+        H.check(false, "výzkum " .. name .. " se spouští laboratoří " .. entity.name)
+      end
+    end
+  end } } },
+  { name = "každou vědu radnic jde vyrobit a chce ji aspoň jeden výzkum", steps = { { ticks = 1, run = function()
+    -- Chrání: Krastorio 2 Spaced Out v 0.2.2 – kr-basic-tech-card skryl a vyřadil z výzkumů až po nás,
+    -- radnice úrovně 1 ji dál chtěly.
+    local used = {}
+    for _, tech in pairs(prototypes.technology) do
+      if tech.enabled and not tech.hidden then
+        for _, ingredient in pairs(tech.research_unit_ingredients) do used[ingredient.name] = true end
+      end
+    end
+    for _, pack in ipairs(inputs(H.level_count())) do
+      H.check(not prototypes.item[pack].hidden, "věda " .. pack .. " je skrytá")
+      H.check(used[pack], "vědu " .. pack .. " nechce žádný výzkum")
+    end
+  end } } },
   { name = "start mimo Nauvis: cizí laboratoře nejdou postavit na Nauvisu, radnice bez omezení", steps = { { ticks = 1, run = function()
     -- Chrání: Lignumis v 0.2.1 – zrušené laboratoře a hráč na startovní planetě bez možnosti zkoumat.
     local restricted = H.levels_data().restricted_labs
