@@ -13,16 +13,18 @@ local M = {}
 --- Jméno prototypu domu.
 M.HOUSE = "rt-house"
 
---- Vzhled spojení budov: vyšlapaný chodník na zemi, černý drát (ve vrstvě drátů, nad pásy a insertery) a jeho
---- stín. Tvar počítá scripts/links.lua. Jen vykreslení – nic nemá kolizi.
+--- Vzhled spojení budov: vyšlapaný chodník na zemi, drát (textura drátu ze hry, ve vrstvě drátů) se stínem, na
+--- domech izolátory a u radnice sloupek (sprity prototypes/wire.lua). Tvar a úchyty počítá scripts/links.lua.
+--- Jen vykreslení – nic nemá kolizi.
 local PATH_COLOR = { r = 0.3, g = 0.25, b = 0.17, a = 0.55 }
 local PATH_WIDTH = 10
---- Barva a tloušťka drátu (černá, ať se neplete s měděnými, červenými a zelenými dráty hry).
-local WIRE_COLOR = { r = 0.02, g = 0.02, b = 0.02, a = 1 }
-local WIRE_WIDTH = 2
-local WIRE_SHADOW = { r = 0, g = 0, b = 0, a = 0.25 }
+--- Zabarvení měděného drátu ze hry na černo (násobí barvu textury; { r = 1, g = 1, b = 1 } = měděný drát).
+local WIRE_TINT = { r = 0.09, g = 0.14, b = 1, a = 1 }
+local WIRE_SHADOW = { r = 0, g = 0, b = 0, a = 0.35 }
 --- Posun stínu drátu na zemi (slunce zleva shora → stín doprava dolů).
-local WIRE_SHADOW_OFFSET = { x = 0.5, y = 0.35 }
+local WIRE_SHADOW_OFFSET = { x = 1.6, y = 1.6 }
+--- Vrstva sloupku u radnice a izolátorů: nad budovami, pod dráty.
+local FIXTURE_LAYER = "higher-object-above"
 --- Světlo uprostřed lávky.
 local WALKWAY_LIGHT_COLOR = { r = 1, g = 0.72, b = 0.38, a = 1 }
 --- Vrstva lávky na zemi: nad vyšlapaným chodníkem (ground-patch), pod budovami i předměty na zemi.
@@ -43,10 +45,21 @@ local function pair_key(a, b)
   return b .. ":" .. a
 end
 
---- Úchyt drátu nad budovou (pozice na mapě posunutá nahoru o výšku střechy).
-local function anchor(node)
-  local p = node.entity.position
-  return { x = p.x, y = p.y - links.ANCHOR[node.kind == "hall" and "hall" or "house"] }
+--- Úchyt drátu na budově a jeho nakreslení: izolátor na rohu střechy domu, sloupek u okraje pozemku radnice.
+--- @return { x: number, y: number }
+local function draw_anchor(add, node, other)
+  local surface = node.entity.surface
+  if node.kind == "hall" then
+    local base = links.pole_base(node.entity.position, other.entity.position)
+    add(rendering.draw_sprite({ sprite = "rt-wire-pole-shadow", target = base, surface = surface,
+      tint = WIRE_SHADOW, render_layer = "ground-patch-higher" }))
+    add(rendering.draw_sprite({ sprite = "rt-wire-pole", target = base, surface = surface, render_layer = FIXTURE_LAYER }))
+    return { x = base.x, y = base.y - links.POLE_HEIGHT }
+  end
+  local point = links.house_anchor(node.entity.position, levels.house_variant(node.level), other.entity.position)
+  add(rendering.draw_sprite({ sprite = "rt-wire-insulator", target = point, surface = surface,
+    render_layer = FIXTURE_LAYER }))
+  return point
 end
 
 --- Styl spojení podle vzhledu města (drát / dřevěná / prosklená lávka); domy bez města mají drát.
@@ -86,12 +99,13 @@ local function draw_link(a, b)
     return list
   end
   local o = WIRE_SHADOW_OFFSET
-  add(rendering.draw_line({ color = WIRE_SHADOW, width = WIRE_WIDTH, surface = surface,
-    render_layer = "ground-patch-higher", from = { pa.x + o.x, pa.y + o.y }, to = { pb.x + o.x, pb.y + o.y } }))
-  local points = links.wire(anchor(a), anchor(b), links.WIRE_SEGMENTS)
+  local points = links.wire(draw_anchor(add, a, b), draw_anchor(add, b, a))
   for i = 2, #points do
-    add(rendering.draw_line({ color = WIRE_COLOR, width = WIRE_WIDTH, from = points[i - 1], to = points[i],
-      surface = surface, render_layer = "wires" }))
+    local s = links.segment(points[i - 1], points[i])
+    add(rendering.draw_sprite({ sprite = "rt-wire", target = { s.center.x + o.x, s.center.y + o.y }, surface = surface,
+      orientation = s.orientation, x_scale = s.length * 2, tint = WIRE_SHADOW, render_layer = "ground-patch-higher" }))
+    add(rendering.draw_sprite({ sprite = "rt-wire", target = s.center, surface = surface, orientation = s.orientation,
+      x_scale = s.length * 2, tint = WIRE_TINT, render_layer = "wires" }))
   end
   return list
 end
@@ -278,11 +292,26 @@ function M.is_active(node)
   return node.town ~= nil and node.depth ~= nil and node.depth <= levels.MAX_HOUSE_DEPTH
 end
 
+--- Překreslí vykreslená spojení domu (jiný vzhled domu = jiná výška střechy a úchytu drátu).
+local function redraw_house_links(node)
+  for other_key in pairs(node.links) do
+    local pair, other = pair_key(node.key, other_key), storage.nodes[other_key]
+    if storage.renders[pair] and other and other.entity.valid then
+      destroy_renders(storage.renders[pair])
+      storage.renders[pair] = draw_link(node, other)
+    end
+  end
+end
+
 --- Nastaví domu grafickou variantu a číslo podle jeho úrovně a ikonu „odpojeno“, když není aktivní.
 function M.refresh_house(node)
   if not node.entity.valid then return end
-  node.entity.graphics_variation = levels.house_variant(node.level)
-  lights.ensure(node.entity, "house", levels.house_variant(node.level))
+  local variant = levels.house_variant(node.level)
+  if node.entity.graphics_variation ~= variant then
+    node.entity.graphics_variation = variant
+    redraw_house_links(node)
+  end
+  lights.ensure(node.entity, "house", variant)
   if node.label and node.label.valid then
     node.label.text = tostring(node.level)
   else

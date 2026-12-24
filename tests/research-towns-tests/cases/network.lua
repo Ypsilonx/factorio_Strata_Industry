@@ -53,8 +53,8 @@ return {
     steps = {
       { ticks = 1, run = function(ctx)
         local count = remote.call(R, "link_renders", ctx.hall, ctx.house.unit_number)
-        -- Chodník + stín + 10 úseků drátu.
-        H.check(count == 12, "vykreslených objektů spojení: " .. count)
+        -- Chodník, sloupek se stínem, izolátor a úseky drátu se stínem.
+        H.check(count >= 12, "vykreslených objektů spojení: " .. count)
         H.check(remote.call(R, "link_path_visible", ctx.hall, ctx.house.unit_number) == false,
           "vyšlapaný chodník je vidět i bez najetí myší")
         ctx.house_key = ctx.house.unit_number
@@ -87,6 +87,21 @@ return {
         H.check(remote.call(R, "link_renders", ctx.hall, ctx.house.unit_number) >= 3, "lávka bez úseků")
       end },
     },
+  },
+  {
+    name = "vylepšení domu přesune úchyt drátu na novou střechu",
+    setup = function(ctx)
+      ctx.town = H.town(ctx)
+      ctx.hall = H.status(ctx.town).hall
+      ctx.house = H.house(ctx, 11, 0)
+    end,
+    steps = { { ticks = 1, run = function(ctx)
+      local before = remote.call(R, "link_renders", ctx.hall, ctx.house.unit_number)
+      remote.call(R, "set_house_level", ctx.house.unit_number, 5)
+      local after = remote.call(R, "link_renders", ctx.hall, ctx.house.unit_number)
+      -- Vyšší střecha = jinak dlouhý drát = jiný počet úseků.
+      H.check(after > 0 and after ~= before, "drát se nepřekreslil: " .. before .. " → " .. after)
+    end } },
   },
   {
     name = "hustě postavené domy: kreslí se jen nejkratší spojení, po zbourání se síť překreslí",

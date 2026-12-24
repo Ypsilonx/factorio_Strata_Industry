@@ -4,13 +4,21 @@ local links = require("scripts.links")
 
 return {
   { "drát vede z bodu do bodu a uprostřed je prověšený dolů", function()
-    local points = links.wire({ x = 0, y = 0 }, { x = 4, y = 0 }, links.WIRE_SEGMENTS)
-    A.eq(#points, links.WIRE_SEGMENTS + 1, "počet bodů")
+    local points = links.wire({ x = 0, y = 0 }, { x = 4, y = 0 })
+    A.eq(#points, 9, "4 dlaždice po WIRE_STEP = 8 úseků")
     A.eq(points[1].x, 0, "začátek")
     A.eq(points[#points].x, 4, "konec")
-    local middle = points[links.WIRE_SEGMENTS / 2 + 1]
+    local middle = points[5]
     A.truthy(middle.y > 0.1, "prověšení dolů (y roste na obrazovce dolů): " .. middle.y)
     A.truthy(middle.y <= links.SAG_MAX + 1e-9, "nejvýš SAG_MAX")
+  end },
+  { "drát se chytá na stranách obrácených k sobě, ne uprostřed budov", function()
+    local left, right = { x = 0, y = 0 }, { x = 4, y = 0 }
+    A.truthy(links.house_anchor(left, 1, right).x > 1, "levý dům pravým rohem")
+    A.truthy(links.house_anchor(right, 1, left).x < 3, "pravý dům levým rohem")
+    local below = { x = 0, y = 4 }
+    A.eq(links.house_anchor(left, 1, below).x, links.house_anchor(below, 1, left).x, "nad sebou po stejné straně")
+    A.truthy(links.pole_base(left, { x = -12, y = 0 }).x < -5, "sloupek na straně druhé budovy")
   end },
   { "styl spojení podle vzhledu města: drát, dřevěná lávka, prosklená lávka", function()
     A.eq(links.style(1), "wire", "osada")
