@@ -20,7 +20,7 @@ Mapa modulů viz `CLAUDE.md`. `control.lua` jen napojuje události.
 | Průběžná spotřeba, zásoba | `shared/levels.lua` → `UPKEEP_RATE`, `HOUSE_UPKEEP_SHARE`, `UPKEEP_BUFFER_SECONDS`; ve hře startup nastavení „Násobič spotřeby surovin“ |
 | Pohlcování znečištění (radnice při výzkumu, domy nejvyšší úrovně) | `shared/levels.lua` → `HALL_ABSORB_FIRST`, `HALL_ABSORB_LAST`, `HOUSE_ABSORB`; ve hře startup nastavení „Násobič pohlcování znečištění“ |
 | Max. domů v sérii, dosah domů a překladišť | `shared/levels.lua` → `MAX_HOUSE_DEPTH`, `HOUSE_REACH`, `DEPOT_REACH` |
-| Spojení budov: barva a tloušťka drátu, prověšení, od které úrovně lávka | `scripts/network.lua` → `WIRE_COLOR`, `WIRE_WIDTH`; `scripts/links.lua` → `SAG_MAX`, `SAG_PER_TILE`, `style` |
+| Spojení budov: barva drátu, prověšení, úchyty na střechách, místa sloupků u radnice, od které úrovně lávka | `scripts/network.lua` → `WIRE_TINT`; `scripts/links.lua` → `SAG_MAX`, `SAG_PER_TILE`, `HOUSE_ANCHORS`, `POLE_SPOTS`, `style` |
 | Interval zpracování města | `shared/levels.lua` → `TOWN_INTERVAL` |
 | Krok bonusu, sloty beaconu | `shared/levels.lua` → `BONUS_STEP`, `BONUS_SLOTS` |
 | Pořadí věd → úrovně (algoritmus) | `prototypes/science.lua` → `bands` |
@@ -120,6 +120,8 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
 - Ověřeno 2026-12-24 (Factorio 2.1.28), 0.2.4 – jen vykreslení spojení, odvozování beze změny: unit 92/92, vanilla
   77/77, Space Age 77/77, worldgen 1/1, compat 13/13 všech 7 sestav (verze a počty úrovní jako u 0.2.3). Save z 0.2.3
   se načte a spojení se překreslí na drát.
+- Ověřeno 2026-12-24 (Factorio 2.1.28), 0.2.5 – vzhled drátů (`prototypes/wire.lua`, výřezy grafiky ze hry): unit 93/93,
+  vanilla 78/78, Space Age 78/78, worldgen 1/1, compat 13/13 všech 7 sestav, snímky ze hry.
 - **Regresní porovnání logů:** před změnou odvozování uložit řádky `research-towns:` z `.test-run/<varianta>/create.log`
   každé sestavy, po změně porovnat (bez řádku `Checksum`, ten se mění s každou úpravou modu).
 
@@ -143,7 +145,7 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
   kategorii, licenci, tagy, titul, shrnutí z `info.json` a popis z `docs/mod-portal.md`), bez přepínače nová
   verze, `--details` nová verze + údaje. Kategorie, licence a tagy jsou nahoře v `tools/publish.sh`.
 - Obrázky na stránku modu: `bash tools/portal-images.sh` nahraje `docs/screenshots/*.png` v pořadí podle jména
-  (zatím rendery z Blenderu; skutečné screenshoty ze hry je můžou nahradit). Zdrojový kód a domovská stránka
+  (01–05 rendery z Blenderu, 06–09 snímky ze hry; co už na portálu je, znovu nenahrává). Zdrojový kód a domovská stránka
   na portálu: `SOURCE_URL` v `tools/publish.sh` (GitHub).
 
 ## Ruční kontrola ve hře (headless ji neověří)
@@ -182,7 +184,8 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
 18. Domy: vzhled podle úrovně domu 1–5 (chalupa → činžák), okna svítí v noci, ikona předmětu domu.
     Noční světla (`/c game.player.surface.daytime = 0.5`): okolí oken, luceren, lamp a ohně radnice i domů
     je osvětlené, světla sedí na svítidlech spritu a po povýšení domu / města se vymění (žádná nezůstanou viset).
-19. Spojení: úroveň města 1–2 černý drát, u hustě postavených domů jen nejkratší spojení (kostra),
+19. Spojení: úroveň města 1–2 černý drát (z izolátorů na rozích střech, u radnice ze sloupku; po vylepšení domu
+    se úchyt posune na novou střechu), u hustě postavených domů jen nejkratší spojení (kostra),
     3–4 dřevěná lávka, 5 prosklená lávka (leží na zemi pod budovami, natočená po směru spojení); nic nepřekáží chůzi ani stavbě pásů.
 20. Překladiště: sklad 2×2 se zbožím ze hry na paletách (výběr i dosah 2×2), nádrž s domkem obsluhy, ventily
     a pákami – kapalina je vidět v průzoru na plášti nádrže, potrubí se připojí v rozích, rozvodna s rozsvíceným

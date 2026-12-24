@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.5
+Date: 2026-12-24
+  Changes:
+    - The connections between buildings of level 1-2 towns now look like real wires of the game: they hang from insulators at the roof corners facing the next building (at the right height for every house level) and from a wooden pole at the edge of the town hall grounds, instead of the plain black lines between building centres of 0.2.4.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.4
 Date: 2026-12-24
   Changes:

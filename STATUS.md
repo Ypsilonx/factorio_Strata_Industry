@@ -28,8 +28,10 @@ viz `ROADMAP.md`.
   nás), oprava `? Krastorio2-spaced-out`, 2 nové obecné compat kontroly, `tools/fetch-mods.sh` (cache cizích modů).
 
 - Vydáno 0.2.4 (2026-12-24, tag `v0.2.4`): mezi budovami se kreslí jen nejkratší spojení (minimální kostra,
-  `graph.spanning_forest`), místo šňůry s praporky černý drát. Testy na 2.1.28 kompletní (viz `docs/development.md`),
-  vzhled zkontrolovaný na snímcích ze hry (drát ve dne i v noci, obě lávky ve dne).
+  `graph.spanning_forest`), místo šňůry s praporky černá čára.
+- Vydáno 0.2.5 (2026-12-24, tag `v0.2.5`): čára nahrazená drátem ze hry (`prototypes/wire.lua`) – izolátory na rozích
+  střech, sloupek u radnice. Vzhled schválený podle snímků ze hry, na portálu 4 nové obrázky. Testy na 2.1.28
+  kompletní (viz `docs/development.md`).
 
 ## Rozpracováno
 
@@ -44,6 +46,8 @@ viz `ROADMAP.md`.
 
 ## Otevřené otázky / slepé uličky
 
+- ❌ Spojení budov jako jednoduchá čára (`draw_line`) mezi středy budov (0.2.4) – ošklivé. Změny vzhledu před vydáním
+  vždy ukázat na snímcích ze hry a nechat schválit.
 - **Lignumis 2.13.4 (2026-12-19): softlock na startu – opraveno v 0.2.2 (kroky 3–4).** Hráč začíná na Lignumisu, Nauvis je smazaný a zamčený,
   my rušíme i `wood-lab` → po spouštěcím výzkumu `wood-science-pack` nejde nic zkoumat (0 laboratoří, 0 měst;
   ověřeno sondou za běhu). Obecné kontroly `compat.lua` prošly 7/7 – tohle nehlídají. Pořadí věd z hlášení
