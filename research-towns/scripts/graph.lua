@@ -47,4 +47,47 @@ function M.assign(nodes, roots)
   return result
 end
 
+--- Vazby, které se vykreslí: minimální kostra (Kruskal) každé skupiny propojených budov téhož města. Každá budova
+--- je tak připojená nejkratším spojením a zbytek vazeb hustě postavených domů se nekreslí. (Jen „každý ke svému
+--- nejbližšímu“ by nestačilo – dvojice blízkých domů by zůstala bez spojení k radnici.)
+--- @param members table<any, true> uzly, mezi kterými se vybírá
+--- @param measure fun(a: any, b: any): number?, number? mezera mezi okraji a vzdálenost středů (při shodě mezer);
+---   nil = vazbu nekreslit
+--- @return { a: any, b: any }[] vybrané vazby (a < b)
+function M.spanning_forest(nodes, members, measure)
+  local edges = {}
+  for key in pairs(members) do
+    for other in pairs(nodes[key].links) do
+      if key < other and members[other] and nodes[key].town == nodes[other].town then
+        local gap, distance = measure(key, other)
+        if gap then edges[#edges + 1] = { a = key, b = other, gap = gap, distance = distance } end
+      end
+    end
+  end
+  -- Úplné pořadí (až po klíče), aby byl výběr stejný u všech hráčů a po každém přepočtu.
+  table.sort(edges, function(x, y)
+    if x.gap ~= y.gap then return x.gap < y.gap end
+    if x.distance ~= y.distance then return x.distance < y.distance end
+    if x.a ~= y.a then return x.a < y.a end
+    return x.b < y.b
+  end)
+  local parent, result = {}, {}
+  local function root(key)
+    while parent[key] do
+      local up = parent[key]
+      if parent[up] then parent[key] = parent[up] end
+      key = up
+    end
+    return key
+  end
+  for _, edge in ipairs(edges) do
+    local ra, rb = root(edge.a), root(edge.b)
+    if ra ~= rb then
+      parent[ra] = rb
+      result[#result + 1] = { a = edge.a, b = edge.b }
+    end
+  end
+  return result
+end
+
 return M

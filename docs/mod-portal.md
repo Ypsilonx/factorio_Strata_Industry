@@ -70,7 +70,7 @@ Enjoying the mod? You can support its development:
   with solar panels and a roof garden). Machines, trees, ground and items come from the game itself.
 - **A researching town hall smokes** from its chimneys – you can see it working by day.
 - **At night** windows, lanterns, lamps and fires light up the town.
-- Buildings are linked by garlands of flags and lanterns, later by wooden and paved walkways on the ground. Hover a
+- Buildings are linked by black wires (only the shortest connections are drawn), later by wooden and paved walkways on the ground. Hover a
   house or town hall to see the paths of its whole town network.
 
 ## Mod settings

@@ -1,6 +1,6 @@
 # Stav projektu
 
-Aktualizováno: 2026-12-20
+Aktualizováno: 2026-12-24
 
 ## Cíl
 
@@ -30,6 +30,10 @@ viz `ROADMAP.md`.
   po nás: spouštěč červené vědy „vyrob laboratoř“, skrytá `kr-basic-tech-card` na úrovni 1). Oprava
   `? Krastorio2-spaced-out`, 2 nové obecné compat kontroly, `tools/fetch-mods.sh` (cache cizích modů). Testy
   kompletní (viz `docs/development.md`), ruční kontrola ve hře nebyla.
+
+- Spojení budov (2026-12-24, pro 0.2.4 – v changelogu, `info.json` ještě 0.2.3): kreslí se jen nejkratší spojení
+  (minimální kostra, `graph.spanning_forest`), místo šňůry s praporky černý drát. Vzhled ve hře zkontrolovat
+  (bod 19 checklistu).
 
 ## Další krok
 

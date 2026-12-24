@@ -1,4 +1,5 @@
---- Runtime síť města: uzly (radnice, domy) ve storage.nodes, vazby = spojení budov v dosahu (chodník a šňůra).
+--- Runtime síť města: uzly (radnice, domy) ve storage.nodes, vazby = všechny budovy v dosahu.
+--- Kreslí se jen nejkratší spojení (kostra sítě, graph.spanning_forest), ne všechny vazby.
 --- Příslušnost k městu a hloubku počítá čistá logika scripts/graph.lua.
 local levels = require("shared.levels")
 local config = require("scripts.config")
@@ -12,15 +13,18 @@ local M = {}
 --- Jméno prototypu domu.
 M.HOUSE = "rt-house"
 
---- Vzhled spojení budov: vyšlapaný chodník na zemi, šňůra (jako dráty, nad pásy a insertery), její stín
---- a lucerny. Tvar a praporky počítá scripts/links.lua. Jen vykreslení – nic nemá kolizi.
+--- Vzhled spojení budov: vyšlapaný chodník na zemi, černý drát (ve vrstvě drátů, nad pásy a insertery) a jeho
+--- stín. Tvar počítá scripts/links.lua. Jen vykreslení – nic nemá kolizi.
 local PATH_COLOR = { r = 0.3, g = 0.25, b = 0.17, a = 0.55 }
 local PATH_WIDTH = 10
-local ROPE_COLOR = { r = 0.16, g = 0.12, b = 0.08, a = 1 }
-local ROPE_SHADOW = { r = 0, g = 0, b = 0, a = 0.25 }
---- Posun stínu šňůry na zemi (slunce zleva shora → stín doprava dolů).
-local ROPE_SHADOW_OFFSET = { x = 0.5, y = 0.35 }
-local LANTERN_COLOR = { r = 1, g = 0.72, b = 0.38, a = 1 }
+--- Barva a tloušťka drátu (černá, ať se neplete s měděnými, červenými a zelenými dráty hry).
+local WIRE_COLOR = { r = 0.02, g = 0.02, b = 0.02, a = 1 }
+local WIRE_WIDTH = 2
+local WIRE_SHADOW = { r = 0, g = 0, b = 0, a = 0.25 }
+--- Posun stínu drátu na zemi (slunce zleva shora → stín doprava dolů).
+local WIRE_SHADOW_OFFSET = { x = 0.5, y = 0.35 }
+--- Světlo uprostřed lávky.
+local WALKWAY_LIGHT_COLOR = { r = 1, g = 0.72, b = 0.38, a = 1 }
 --- Vrstva lávky na zemi: nad vyšlapaným chodníkem (ground-patch), pod budovami i předměty na zemi.
 local WALKWAY_LAYER = "ground-patch-higher"
 --- Barva čísla úrovně nad domem (jen v Alt režimu).
@@ -39,16 +43,16 @@ local function pair_key(a, b)
   return b .. ":" .. a
 end
 
---- Úchyt šňůry nad budovou (pozice na mapě posunutá nahoru o výšku střechy).
+--- Úchyt drátu nad budovou (pozice na mapě posunutá nahoru o výšku střechy).
 local function anchor(node)
   local p = node.entity.position
   return { x = p.x, y = p.y - links.ANCHOR[node.kind == "hall" and "hall" or "house"] }
 end
 
---- Styl spojení podle vzhledu města (šňůra / dřevěná / prosklená lávka); domy bez města mají šňůru.
+--- Styl spojení podle vzhledu města (drát / dřevěná / prosklená lávka); domy bez města mají drát.
 local function link_style(a, b)
   local town = storage.towns[a.town or b.town or 0]
-  if not (town and town.state == "partner") then return "garland" end
+  if not (town and town.state == "partner") then return "wire" end
   return links.style(levels.variant(town.level, config.level_count()))
 end
 
@@ -63,7 +67,7 @@ local function draw_walkway(add, a, b, style, surface)
   end
   local middle = { x = (pa.x + pb.x) / 2, y = (pa.y + pb.y) / 2 }
   add(rendering.draw_light({ sprite = "utility/light_small", target = middle, surface = surface, scale = 0.8,
-    intensity = 0.5, minimum_darkness = 0.3, color = LANTERN_COLOR }))
+    intensity = 0.5, minimum_darkness = 0.3, color = WALKWAY_LIGHT_COLOR }))
 end
 
 --- Vykreslí spojení dvou budov; vrátí seznam vykreslených objektů (pole + .style).
@@ -77,27 +81,17 @@ local function draw_link(a, b)
   list.path = rendering.draw_line({ color = PATH_COLOR, width = PATH_WIDTH, from = pa, to = pb, surface = surface,
     render_layer = "ground-patch", visible = false })
   add(list.path)
-  if list.style ~= "garland" then
+  if list.style ~= "wire" then
     draw_walkway(add, a, b, list.style, surface)
     return list
   end
-  local o = ROPE_SHADOW_OFFSET
-  add(rendering.draw_line({ color = ROPE_SHADOW, width = 2, surface = surface, render_layer = "ground-patch-higher",
-    from = { pa.x + o.x, pa.y + o.y }, to = { pb.x + o.x, pb.y + o.y } }))
-  local points = links.rope(anchor(a), anchor(b), links.ROPE_SEGMENTS)
+  local o = WIRE_SHADOW_OFFSET
+  add(rendering.draw_line({ color = WIRE_SHADOW, width = WIRE_WIDTH, surface = surface,
+    render_layer = "ground-patch-higher", from = { pa.x + o.x, pa.y + o.y }, to = { pb.x + o.x, pb.y + o.y } }))
+  local points = links.wire(anchor(a), anchor(b), links.WIRE_SEGMENTS)
   for i = 2, #points do
-    add(rendering.draw_line({ color = ROPE_COLOR, width = 2, from = points[i - 1], to = points[i], surface = surface,
-      render_layer = "wires" }))
-  end
-  for _, flag in ipairs(links.flags(points, a.key + b.key)) do
-    add(rendering.draw_polygon({ color = links.FLAG_COLORS[flag.color], vertices = flag.vertices, surface = surface,
-      render_layer = "wires" }))
-  end
-  for _, p in ipairs(links.lanterns(points)) do
-    add(rendering.draw_circle({ color = LANTERN_COLOR, radius = 0.08, filled = true, target = p, surface = surface,
-      render_layer = "wires" }))
-    add(rendering.draw_light({ sprite = "utility/light_small", target = p, surface = surface, scale = 0.6,
-      intensity = 0.6, minimum_darkness = 0.3, color = LANTERN_COLOR }))
+    add(rendering.draw_line({ color = WIRE_COLOR, width = WIRE_WIDTH, from = points[i - 1], to = points[i],
+      surface = surface, render_layer = "wires" }))
   end
   return list
 end
@@ -156,7 +150,7 @@ function M.on_selected(event)
   storage.link_hover[event.player_index] = shown
 end
 
---- Je chodník spojení dvou budov vidět? (testy; nil = spojení neexistuje)
+--- Je chodník spojení dvou budov vidět? (testy; nil = spojení se nekreslí)
 function M.link_path_visible(a_key, b_key)
   local value = storage.renders[pair_key(a_key, b_key)]
   local path = type(value) == "table" and value.path
@@ -176,13 +170,10 @@ local function destroy_renders(value)
   end
 end
 
---- Propojí dva uzly a vykreslí spojení.
+--- Propojí dva uzly (vykreslení dělá až sync_renders podle celé sítě).
 local function link(a, b)
   a.links[b.key] = true
   b.links[a.key] = true
-  local key = pair_key(a.key, b.key)
-  destroy_renders(storage.renders[key])
-  storage.renders[key] = draw_link(a, b)
 end
 
 --- Zruší vazbu dvou uzlů i s vykreslením.
@@ -194,43 +185,66 @@ local function unlink(a_key, b_key)
   storage.renders[key] = nil
 end
 
---- Překreslí všechna spojení (po změně verze – starší save má jednoduché čáry).
-function M.redraw_links()
-  for key, value in pairs(storage.renders) do
-    destroy_renders(value)
-    local a_key, b_key = key:match("^(%d+):(%d+)$")
-    local a, b = storage.nodes[tonumber(a_key)], storage.nodes[tonumber(b_key)]
-    if a and b and a.entity.valid and b.entity.valid then
-      storage.renders[key] = draw_link(a, b)
-    else
-      storage.renders[key] = nil
-    end
-  end
+--- Styl vykresleného spojení dvou uzlů, nebo nil (starší save s jednou čárou nemá styl).
+function M.link_style(a_key, b_key)
+  local value = storage.renders[pair_key(a_key, b_key)]
+  return value and value.object_name ~= "LuaRenderObject" and value.style or nil
 end
 
---- Překreslí spojení budov města (po změně úrovně se mění styl: šňůra → lávka).
-function M.redraw_town_links(town)
-  local keys = { town.hall.unit_number }
-  for key in pairs(town.houses) do keys[#keys + 1] = key end
-  local done = {}
-  for _, key in ipairs(keys) do
-    local node = storage.nodes[key]
-    for other_key in pairs(node and node.links or {}) do
-      local pair = pair_key(key, other_key)
-      local other = storage.nodes[other_key]
-      if not done[pair] and other and node.entity.valid and other.entity.valid then
-        done[pair] = true
+--- Srovná vykreslení vazeb daných uzlů s kostrou sítě: chybějící spojení a spojení se změněným stylem nakreslí,
+--- ostatní vazby nechá nevykreslené.
+--- @param members table<any, true> celé komponenty sítě (jinak by kostra nebyla úplná)
+--- @param force boolean|nil překreslit i beze změny stylu
+local function sync_renders(members, force)
+  local boxes = {}
+  local function box(key)
+    if boxes[key] == nil then
+      local entity = storage.nodes[key].entity
+      boxes[key] = entity.valid and entity.selection_box or false
+    end
+    return boxes[key]
+  end
+  local function measure(a_key, b_key)
+    local a, b = box(a_key), box(b_key)
+    if not (a and b) then return nil end
+    local dx = (a.left_top.x + a.right_bottom.x - b.left_top.x - b.right_bottom.x) / 2
+    local dy = (a.left_top.y + a.right_bottom.y - b.left_top.y - b.right_bottom.y) / 2
+    return geometry.gap(a, b), dx * dx + dy * dy
+  end
+  local wanted = {}
+  for _, edge in ipairs(graph.spanning_forest(storage.nodes, members, measure)) do
+    local a, b = storage.nodes[edge.a], storage.nodes[edge.b]
+    local pair = pair_key(edge.a, edge.b)
+    wanted[pair] = true
+    if force or M.link_style(edge.a, edge.b) ~= link_style(a, b) then
+      destroy_renders(storage.renders[pair])
+      storage.renders[pair] = draw_link(a, b)
+    end
+  end
+  for key in pairs(members) do
+    for other in pairs(storage.nodes[key].links) do
+      local pair = pair_key(key, other)
+      if storage.renders[pair] and not wanted[pair] then
         destroy_renders(storage.renders[pair])
-        storage.renders[pair] = draw_link(node, other)
+        storage.renders[pair] = nil
       end
     end
   end
 end
 
---- Styl vykresleného spojení dvou uzlů, nebo nil (testy; starší save s jednou čárou nemá styl).
-function M.link_style(a_key, b_key)
-  local value = storage.renders[pair_key(a_key, b_key)]
-  return value and value.object_name ~= "LuaRenderObject" and value.style or nil
+--- Překreslí všechna spojení (po změně verze – starší save má jiný vzhled a vykreslené všechny vazby).
+function M.redraw_links()
+  for _, value in pairs(storage.renders) do destroy_renders(value) end
+  storage.renders = {}
+  local all = {}
+  for key in pairs(storage.nodes) do all[key] = true end
+  sync_renders(all)
+end
+
+--- Překreslí spojení sítě města (po změně úrovně se mění styl: drát → lávka).
+function M.redraw_town_links(town)
+  local key = town.hall.unit_number
+  if storage.nodes[key] then sync_renders(graph.component(storage.nodes, key), true) end
 end
 
 --- Počet platných vykreslených objektů spojení dvou uzlů (testy).
@@ -289,7 +303,7 @@ function M.refresh_house(node)
   end
 end
 
---- Přepočte město a hloubku všech uzlů v komponentách daných klíčů.
+--- Přepočte město a hloubku všech uzlů v komponentách daných klíčů a srovná vykreslená spojení.
 --- @param keys any[]
 --- @return table<integer, true> dotčená města (stará i nová)
 function M.recompute(keys)
@@ -317,6 +331,7 @@ function M.recompute(keys)
       M.refresh_house(node)
     end
   end
+  sync_renders(union)
   return touched
 end
 

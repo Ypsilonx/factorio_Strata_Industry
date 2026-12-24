@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.4
+Date: 2026-12-24
+  Changes:
+    - Town buildings placed close together are no longer linked every one with every other: only the shortest connections that join the whole town are drawn. Which houses belong to a town and their bonuses do not change.
+    - The garlands of flags and lanterns between buildings of level 1-2 towns are replaced by a plain black wire.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.3
 Date: 2026-12-20
   Bugfixes:

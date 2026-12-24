@@ -103,7 +103,7 @@ remote.add_interface("research-towns", {
   arrive = function(surface_name, force_name)
     worldgen.on_arrival(game.surfaces[surface_name], game.forces[force_name or "player"])
   end,
-  --- Styl vykresleného spojení dvou budov ("garland" | "wood" | "glass"), nebo nil (testy).
+  --- Styl vykresleného spojení dvou budov ("wire" | "wood" | "glass"), nebo nil (testy).
   link_style = function(a, b)
     return network.link_style(a, b)
   end,

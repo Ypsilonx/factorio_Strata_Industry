@@ -192,7 +192,7 @@ script.on_configuration_changed(function()
     end
   end
   specializations.apply_all()
-  -- Starší save má spojení jako jednoduché čáry – překreslit na chodník a šňůru.
+  -- Starší save má vykreslené všechny vazby (čáry, šňůry s praporky) – překreslit jen na nejkratší spojení.
   network.redraw_links()
   worldgen.ensure()
   -- Save z 0.2.1 s Lignumisem: recepty laboratoří zpět a první město při příchodu na Nauvis.

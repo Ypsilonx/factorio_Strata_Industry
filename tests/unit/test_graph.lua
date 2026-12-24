@@ -42,6 +42,25 @@ return {
     local result = graph.assign(nodes, { { key = "H1", town = 1 } })
     A.eq(result.H2, nil, "cizí radnice bez města")
   end },
+  { "kreslí se jen nejkratší spojení: hustý blok má kostru, dvojice domů nezůstane bez radnice", function()
+    -- Chrání: a–b i c–d jsou si navzájem nejbližší, přesto musí vést spojení až k radnici.
+    local nodes = build({ { "H1", "a" }, { "H1", "b" }, { "a", "b" }, { "b", "c" }, { "a", "c" }, { "c", "d" },
+      { "b", "d" } })
+    local gaps = { H1a = 3, H1b = 4, ab = 1, bc = 2, ac = 5, cd = 1, bd = 6 }
+    local members = graph.component(nodes, "H1")
+    local found = {}
+    for _, edge in ipairs(graph.spanning_forest(nodes, members, function(a, b) return gaps[a .. b], 0 end)) do
+      found[#found + 1] = edge.a .. edge.b
+    end
+    table.sort(found)
+    A.eq(table.concat(found, " "), "H1a ab bc cd", "vybraná spojení")
+  end },
+  { "mezi budovami různých měst se spojení nekreslí", function()
+    local nodes = build({ { "H1", "a" }, { "a", "b" }, { "b", "H2" } })
+    nodes.H1.town, nodes.a.town, nodes.b.town, nodes.H2.town = 1, 1, 2, 2
+    local edges = graph.spanning_forest(nodes, graph.component(nodes, "a"), function() return 1, 1 end)
+    A.eq(#edges, 2, "H1–a a H2–b, ne a–b")
+  end },
   { "komponenta", function()
     local nodes = build({ { "a", "b" }, { "b", "c" }, { "x", "y" } })
     local set = graph.component(nodes, "a")

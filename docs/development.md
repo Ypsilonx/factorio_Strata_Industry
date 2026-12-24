@@ -20,6 +20,7 @@ Mapa modulů viz `CLAUDE.md`. `control.lua` jen napojuje události.
 | Průběžná spotřeba, zásoba | `shared/levels.lua` → `UPKEEP_RATE`, `HOUSE_UPKEEP_SHARE`, `UPKEEP_BUFFER_SECONDS`; ve hře startup nastavení „Násobič spotřeby surovin“ |
 | Pohlcování znečištění (radnice při výzkumu, domy nejvyšší úrovně) | `shared/levels.lua` → `HALL_ABSORB_FIRST`, `HALL_ABSORB_LAST`, `HOUSE_ABSORB`; ve hře startup nastavení „Násobič pohlcování znečištění“ |
 | Max. domů v sérii, dosah domů a překladišť | `shared/levels.lua` → `MAX_HOUSE_DEPTH`, `HOUSE_REACH`, `DEPOT_REACH` |
+| Spojení budov: barva a tloušťka drátu, prověšení, od které úrovně lávka | `scripts/network.lua` → `WIRE_COLOR`, `WIRE_WIDTH`; `scripts/links.lua` → `SAG_MAX`, `SAG_PER_TILE`, `style` |
 | Interval zpracování města | `shared/levels.lua` → `TOWN_INTERVAL` |
 | Krok bonusu, sloty beaconu | `shared/levels.lua` → `BONUS_STEP`, `BONUS_SLOTS` |
 | Pořadí věd → úrovně (algoritmus) | `prototypes/science.lua` → `bands` |
@@ -178,8 +179,8 @@ Sprity vznikají skriptem `blender/build_hall.py` (headless, z kořene repa), p�
 18. Domy: vzhled podle úrovně domu 1–5 (chalupa → činžák), okna svítí v noci, ikona předmětu domu.
     Noční světla (`/c game.player.surface.daytime = 0.5`): okolí oken, luceren, lamp a ohně radnice i domů
     je osvětlené, světla sedí na svítidlech spritu a po povýšení domu / města se vymění (žádná nezůstanou viset).
-19. Spojení: úroveň města 1–2 šňůra s praporky a lucernami, 3–4 dřevěná lávka, 5 prosklená lávka (leží na zemi
-    pod budovami, natočená po směru spojení); nic nepřekáží chůzi ani stavbě pásů.
+19. Spojení: úroveň města 1–2 černý drát, u hustě postavených domů jen nejkratší spojení (kostra),
+    3–4 dřevěná lávka, 5 prosklená lávka (leží na zemi pod budovami, natočená po směru spojení); nic nepřekáží chůzi ani stavbě pásů.
 20. Překladiště: sklad 2×2 se zbožím ze hry na paletách (výběr i dosah 2×2), nádrž s domkem obsluhy, ventily
     a pákami – kapalina je vidět v průzoru na plášti nádrže, potrubí se připojí v rozích, rozvodna s rozsvíceným
     oknem, barevná tabule s erbem – dráty se připínají na levý sloupek, kontrolka svítí v lucerně;

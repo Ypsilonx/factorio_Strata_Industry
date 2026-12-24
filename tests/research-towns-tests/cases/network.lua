@@ -12,6 +12,17 @@ local function chain(ctx, n)
   for i = 1, n do ctx.houses[i] = H.house(ctx, CHAIN[i], 0) end
 end
 
+--- Počet vykreslených spojení mezi danými budovami.
+local function drawn(keys)
+  local count = 0
+  for i = 1, #keys do
+    for j = i + 1, #keys do
+      if remote.call(R, "link_renders", keys[i], keys[j]) > 0 then count = count + 1 end
+    end
+  end
+  return count
+end
+
 return {
   {
     name = "noční světla: radnice i dům mají světla, se zbořením domu zmizí",
@@ -33,7 +44,7 @@ return {
     },
   },
   {
-    name = "spojení domu s radnicí: chodník, šňůra, praporky a lucerny; se zbořením zmizí",
+    name = "spojení domu s radnicí: chodník a drát; se zbořením zmizí",
     setup = function(ctx)
       ctx.town = H.town(ctx)
       ctx.house = H.house(ctx, 11, 0)
@@ -42,8 +53,8 @@ return {
     steps = {
       { ticks = 1, run = function(ctx)
         local count = remote.call(R, "link_renders", ctx.hall, ctx.house.unit_number)
-        -- Chodník + stín + 10 úseků šňůry + praporky + 2 lucerny se světlem.
-        H.check(count >= 16, "vykreslených objektů spojení: " .. count)
+        -- Chodník + stín + 10 úseků drátu.
+        H.check(count == 12, "vykreslených objektů spojení: " .. count)
         H.check(remote.call(R, "link_path_visible", ctx.hall, ctx.house.unit_number) == false,
           "vyšlapaný chodník je vidět i bez najetí myší")
         ctx.house_key = ctx.house.unit_number
@@ -55,7 +66,7 @@ return {
     },
   },
   {
-    name = "spojení podle úrovně města: šňůra, po povýšení dřevěná lávka",
+    name = "spojení podle úrovně města: drát, po povýšení dřevěná lávka",
     setup = function(ctx)
       ctx.town = H.town(ctx)
       ctx.house = H.house(ctx, 11, 0)
@@ -63,7 +74,7 @@ return {
     end,
     steps = {
       { ticks = 1, run = function(ctx)
-        H.check(remote.call(R, "link_style", ctx.hall, ctx.house.unit_number) == "garland", "úroveň 1 není šňůra")
+        H.check(remote.call(R, "link_style", ctx.hall, ctx.house.unit_number) == "wire", "úroveň 1 není drát")
         -- Úroveň se vzhledem 3 (logistika): první úroveň, jejíž varianta je ≥ 3.
         local level = 1
         while levels.variant(level, H.level_count()) < 3 do level = level + 1 end
@@ -74,6 +85,31 @@ return {
         local style = remote.call(R, "link_style", ctx.hall, ctx.house.unit_number)
         H.check(style == "wood", "po povýšení styl " .. tostring(style))
         H.check(remote.call(R, "link_renders", ctx.hall, ctx.house.unit_number) >= 3, "lávka bez úseků")
+      end },
+    },
+  },
+  {
+    name = "hustě postavené domy: kreslí se jen nejkratší spojení, po zbourání se síť překreslí",
+    setup = function(ctx)
+      ctx.town = H.town(ctx)
+      ctx.hall = H.status(ctx.town).hall
+      -- Blok 2 × 2 domy u radnice: v dosahu je každý s každým.
+      ctx.keys, ctx.houses = { ctx.hall }, {}
+      for _, p in ipairs({ { 11, -2 }, { 11, 2 }, { 15, -2 }, { 15, 2 } }) do
+        local house = H.house(ctx, p[1], p[2])
+        ctx.houses[#ctx.houses + 1] = house
+        ctx.keys[#ctx.keys + 1] = house.unit_number
+      end
+    end,
+    steps = {
+      { ticks = 1, run = function(ctx)
+        H.check(drawn(ctx.keys) == 4, "4 domy mají mít 4 spojení, mají " .. drawn(ctx.keys))
+        remote.call(R, "redraw_links")
+        H.check(drawn(ctx.keys) == 4, "po překreslení spojení: " .. drawn(ctx.keys))
+        ctx.houses[1].destroy({ raise_destroy = true })
+      end },
+      { ticks = 1, run = function(ctx)
+        H.check(drawn(ctx.keys) == 3, "po zbourání 3 domy a spojení: " .. drawn(ctx.keys))
       end },
     },
   },

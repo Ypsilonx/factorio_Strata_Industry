@@ -21,7 +21,8 @@ poprvé přiletíš.
 1. **Radnice** zkoumá jako laboratoř. Když zkoumá, kouří z komínů – je to vidět i ve dne. Každá úroveň města otevře **jednu novou vědu** (úroveň 1 = první věda;
    vanilla 7 úrovní, Space Age 12, overhauly podle počtu věd).
 2. **Domy** (vyrobíš v montážním stroji) postav do dosahu radnice nebo jiného domu – propojí se chodníkem
-   (šňůrou, později lávkou; vyšlapaný chodník – trasu sítě – uvidíš při najetí myší na dům nebo radnici).
+   (černým drátem, později lávkou; kreslí se jen nejkratší spojení;
+   vyšlapaný chodník – trasu sítě – uvidíš při najetí myší na dům nebo radnici).
    Nejvýš 5 domů v sérii od radnice; dům dál je neaktivní (ikona varování). K povýšení
    potřebuje město 4 aktivní domy na úroveň (nejvýš 20).
 3. **Městská rozvodna** u radnice nebo domu odebírá elektřinu města; bez ní radnice nezkoumá. Je to skutečná
