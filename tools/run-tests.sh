@@ -26,6 +26,14 @@ declare -A BUILTIN=([base]=true [elevated-rails]=false [quality]=false [recycler
 EXTRA=()
 [ "$VARIANT" = "space-age" ] && BUILTIN=([base]=true [elevated-rails]=true [quality]=true [recycler]=true [space-age]=true)
 
+# Vypíše info.json ze zipu modu. Systémový bsdtar místo unzip – ten v Git Bash nemusí být a závislosti by tiše chyběly.
+zip_info() {
+  local tar=/c/Windows/System32/tar.exe zip entry
+  zip="$(cygpath -w "$1")"
+  entry="$("$tar" -tf "$zip" | tr -d '\r' | grep -E '^[^/]+/info\.json$')"
+  "$tar" -xOf "$zip" "$entry"
+}
+
 # Zkopíruje nejvyšší verzi modu ze složky MODS_SOURCE a rekurzivně jeho povinné závislosti.
 declare -A SEEN=()
 add_mod() {
@@ -51,7 +59,7 @@ add_mod() {
   # + (od 2.1) je volitelná, ale ve výchozím stavu zapnutá – bere se jako povinná.
   local dep
   # info.json může být i na jednom řádku – proto spojit řádky a vzít jen obsah pole "dependencies".
-  for dep in $(unzip -p "$zip" '*/info.json' | tr -d '\r\n' | grep -o '"dependencies"[^]]*' \
+  for dep in $(zip_info "$zip" | tr -d '\r\n' | grep -o '"dependencies"[^]]*' \
       | grep -o '"[^"]*"' | tr -d '"' | grep -v '^dependencies$' \
       | grep -vE '^(\?|\(\?\)|!)' | sed -E 's/^[~+] ?//; s/^ *//; s/[ <>=].*$//'); do
     add_mod "$dep"
